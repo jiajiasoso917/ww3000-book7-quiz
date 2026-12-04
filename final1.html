@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 7 - Final Test 1 (Lessons 1&ndash;20)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 7 &mdash; Final Test 1 (Lessons 1&ndash;20)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: F1 &nbsp;·&nbsp; Questions: 12 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage">
+    <h2>Jackie Robinson, Part 1</h2>
+    <p>Baseball has produced many heroes, yet many people agree that Jackie Robinson has earned the <b>distinction</b> of being baseball&rsquo;s greatest hero. At a time when <b>bigotry</b> prevented African Americans from playing in the major leagues, Robinson became the first ballplayer to break that barrier. Though he faced <b>overwhelming</b> difficulties, Jackie proved that talent and ability mattered most, on the field and off.</p>
+    <p>Jack Roosevelt Robinson was born in Cairo, Georgia, in 1919. His mother, Mallie, raised Jackie and his four siblings on her own. When Jackie was very young, Mallie moved the family to Pasadena, California, where Jackie grew up. The Robinsons faced discrimination from their neighbors, some of whom called them names and even threw rocks at them. Jackie did not let this get in the way of his dreams, and from an early age, he <b>aspired</b> to greatness. After high school, he attended Pasadena Junior College for two years before receiving a full athletic scholarship to the University of California at Los Angeles. There he lettered in four varsity sports: football, basketball, baseball, and track. No other student athlete had ever done that before.</p>
+    <p>In 1941, Jackie joined the U.S. Army. The military was segregated in those days, with African Americans and white people serving in separate groups. Jackie wanted to attend officer candidate school. He met all the requirements, but at first he and other African American soldiers were not allowed to enroll. Eventually, after a struggle, Jackie and the other soldiers were admitted, and he graduated from officer candidate school, served in the Army, and eventually earned the rank of second lieutenant. <b>Deploring</b> the mistreatment of African American soldiers in his unit, Robinson protested against racism in the military.</p>
+    <p>Jackie left the Army in 1944. He launched his baseball career a year later, joining the Kansas City Monarchs in the Negro National League. His excellent playing and professional behavior caught the attention of Branch Rickey, general manager of the Brooklyn Dodgers. Rickey was one of baseball&rsquo;s most <b>astute</b> executives. He signed Robinson to the Dodgers. Knowing that many people wouldn&rsquo;t accept an African American major leaguer, Rickey prepared Robinson for the <b>grueling</b> days ahead. He told him, &ldquo;Many fans may be hostile. We&rsquo;ll be in a tough position. We can win only if we convince the world you&rsquo;re a great ballplayer and a fine gentleman.&rdquo; Jackie <b>resolved</b> to meet the challenge. He spent his first year playing for the Montreal Royals, a minor league team. Jackie led them to a Junior League World Series title. He was ready to play for the Dodgers.</p>
+    <p>Starting at first base, he made his major league <b>debut</b> with the Dodgers on April 15, 1947. Though he quickly showed his <b>prowess</b> on the field, Jackie still faced bitter resistance. Racist fans <b>harassed</b> him. Even other ballplayers shunned him. Opponents would spit at him and spike him with their shoes. They hoped to drive him out of baseball. Jackie Robinson, however, could not be <b>dissuaded</b> from pursuing his career.</p>
+  </div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "F1";
+const LESSON_NUM = 111;
+const NO_SHUFFLE = true;
+const NO_SAVE = true;
+const RESULT_LABEL = "Final Test 1";
+const QUESTIONS = [
+{"q": "Read these words from the passage. <i>. . . yet many people agree that Jackie Robinson has earned the <b>distinction</b> of being baseball\u2019s greatest hero.</i> In this sentence, <b>distinction</b> means", "o": ["description.", "honor.", "choice.", "job."], "a": 1},
+{"q": "Read this sentence from the passage. <i>At a time when <b>bigotry</b> prevented African Americans from playing in the major leagues, Robinson became the first ballplayer to break that barrier.</i> <b>Bigotry</b> means", "o": ["intolerant, prejudiced behavior.", "unfair laws.", "baseball managers.", "baseball players and fans."], "a": 0},
+{"q": "Read this sentence from the passage. <i>Though he faced <b>overwhelming</b> difficulties, Jackie proved that talent and ability mattered most, on the field and off.</i> Jackie faced", "o": ["average difficulties.", "great difficulties.", "family difficulties.", "few difficulties."], "a": 1},
+{"q": "Read these words from the passage. <i>. . . from an early age, he <b>aspired</b> to greatness.</i> This means that Jackie", "o": ["was great.", "admired great people.", "set out to achieve greatness.", "was not sure whether he could achieve greatness."], "a": 2},
+{"q": "Read this sentence from the passage. <i><b>Deploring</b> the mistreatment of African American soldiers in his unit, Robinson protested against racism in the military.</i> This sentence means that Robinson", "o": ["regretted mistreating African American soldiers in his unit.", "strongly disapproved of those who mistreated African American soldiers.", "secretly watched other officers mistreating African American soldiers in his unit.", "apologized to African American soldiers for the mistreatment they received."], "a": 1},
+{"q": "Read this sentence from the passage. <i>Rickey was one of baseball\u2019s most <b>astute</b> executives.</i> Someone who is <b>astute</b> is", "o": ["sneaky and clever.", "wealthy and successful.", "tolerant and open-minded.", "wise and practical."], "a": 3},
+{"q": "Read these words from the passage. <i>. . . Rickey prepared Robinson for the <b>grueling</b> days ahead.</i> In this sentence, <b>grueling</b> means", "o": ["violent.", "glorious.", "exhausting.", "training."], "a": 2},
+{"q": "Read this sentence from the passage. <i>Jackie <b>resolved</b> to meet the challenge.</i> This sentence means that Jackie", "o": ["was not sure if he could meet the challenge.", "promised himself that he would meet the challenge.", "promised Branch Rickey that he would meet the challenge.", "had to train harder to meet the challenge."], "a": 1},
+{"q": "Read these words from the passage. <i>. . . he made his major league <b>debut</b> with the Dodgers on April 15, 1947.</i> Jackie Robinson\u2019s major league <b>debut</b> was", "o": ["his first paycheck from a major league baseball club.", "his first time playing in a major league baseball game.", "the position he played on a major league baseball team.", "the number on his major league baseball uniform."], "a": 1},
+{"q": "Read these words from the passage. <i>Though he quickly showed his <b>prowess</b> on the field . . .</i> <b>Prowess</b> means", "o": ["excitement.", "good sportsmanship.", "great skill.", "shyness."], "a": 2},
+{"q": "Read this sentence from the passage. <i>Racist fans <b>harassed</b> him.</i> This sentence means that racist fans", "o": ["repeatedly troubled and annoyed Jackie Robinson.", "forced Jackie Robinson to stop playing baseball.", "called out Jackie Robinson\u2019s name.", "began to like Jackie Robinson even though they were prejudiced against African Americans."], "a": 0},
+{"q": "Read this sentence from the passage. <i>Jackie Robinson, however, could not be <b>dissuaded</b> from pursuing his career.</i> <b>Dissuaded</b> means", "o": ["discouraged.", "distracted.", "infuriated.", "weakened."], "a": 0}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

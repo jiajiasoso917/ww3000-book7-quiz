@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 7 - Lesson 16 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 7 &mdash; Lesson 16 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L16 &nbsp;·&nbsp; Questions: 30 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L16";
+const LESSON_NUM = 16;
+const QUESTIONS = [
+{"q": "A maneuver is a", "o": ["surprise attack.", "planned military movement.", "retreat that follows a terrible defeat.", "victory celebration."], "a": 1},
+{"q": "To live off the bounty of the land is to", "o": ["receive payments from the government.", "live off nature's gifts.", "make a living as a government worker.", "receive gifts from landowners."], "a": 1},
+{"q": "To maneuver a helicopter is to", "o": ["repair one.", "hear one overhead.", "skillfully move one into place.", "purchase one."], "a": 2},
+{"q": "Heidi was at her lowest ebb. This means that she was", "o": ["at the bottom of the ocean.", "sleeping deeply.", "extremely weak.", "lying on the ground."], "a": 2},
+{"q": "When mother cats wean their kittens, they", "o": ["play with them.", "lick them clean.", "give birth to them.", "get them to stop nursing."], "a": 3},
+{"q": "Who maneuvers an army?", "o": ["its leaders", "its enemies", "all of its soldiers", "soldiers families"], "a": 0},
+{"q": "Why might someone insulate a building?", "o": ["to make it taller", "to make it look newer", "to keep heat from escaping", "to keep insects out"], "a": 2},
+{"q": "What do soldiers wear for camouflage?", "o": ["uniforms that blend in with their surroundings", "white uniforms", "medals that glitter in the sunlight", "shiny black boots"], "a": 0},
+{"q": "Which of the following would you find in forage?", "o": ["cheese", "oats", "peanut butter", "milk"], "a": 1},
+{"q": "Ms. Raymer wanted to wean her family off high-fat foods. This means that she wanted", "o": ["to introduce her family to a few new high-fat foods.", "to get her family to stop eating high-fat foods.", "to teach her family more about high-fat foods.", "to warn her family about poisons in high-fat foods."], "a": 1},
+{"q": "Which of these animals is using camouflage to protect itself?", "o": ["a lizard changing colors", "a loudly barking dog", "a bee stinging a predator", "a sprinting cheetah"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. proximity", "o": ["companionship", "nearness", "heat", "moisture"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. ebbed", "o": ["splashed", "swirled", "receded", "slept"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. harassed", "o": ["annoyed", "arrested", "groomed", "hurried"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. lethargy", "o": ["disobedience", "laziness", "tardiness", "sorrow"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. maneuver", "o": ["trick", "letter", "vacation", "game"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. mottled", "o": ["striped", "blotchy", "red", "furious"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. murky", "o": ["deep", "slimy", "gloomy", "dangerous"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. sleek", "o": ["glossy", "trimmed", "shaggy", "furry"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. bounty", "o": ["reward", "hunter", "runner", "promise"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. bountiful", "o": ["slender", "ugly", "scanty", "rough"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. harassed", "o": ["brushed", "tidied", "whispered", "comforted"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. lethargic", "o": ["obedient", "energetic", "lucky", "joyful"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. sleek", "o": ["brave", "honest", "bulky", "fancy"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. wary", "o": ["comfortable", "generous", "ordinary", "trusting"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. camouflaged", "o": ["revealed", "explained", "liberated", "untangled"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. ebbed", "o": ["displayed", "rose", "controlled", "hurried"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. replenished", "o": ["broke", "washed", "emptied", "hid"], "a": 2},
+{"q": "Complete the analogy: shopping : peanut butter :: foraging : ___", "o": ["houses", "berries", "pajamas", "potato chips"], "a": 1},
+{"q": "Complete the analogy: refrigeration : cold :: insulation : ___", "o": ["cheerful", "well-fed", "healthy", "warm"], "a": 3}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

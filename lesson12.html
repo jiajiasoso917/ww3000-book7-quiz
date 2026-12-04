@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 7 - Lesson 12 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 7 &mdash; Lesson 12 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L12 &nbsp;·&nbsp; Questions: 30 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L12";
+const LESSON_NUM = 12;
+const QUESTIONS = [
+{"q": "To incline your head is to", "o": ["shake it.", "turn it suddenly.", "lay it on a pillow.", "bow it."], "a": 3},
+{"q": "A sacred promise is one that is", "o": ["broken.", "worthy of great respect.", "given with great reluctance.", "not sincere."], "a": 1},
+{"q": "Earth's orbit is", "o": ["its path around the sun.", "the distance around the equator.", "the distance between it and the sun.", "the amount of oxygen in its atmosphere."], "a": 0},
+{"q": "David is inclined to carelessness. This means that he", "o": ["is usually cautious.", "is often careless.", "worries about safety.", "protects other people's safety."], "a": 1},
+{"q": "To attribute a piece of music to a composer is to", "o": ["play the piece of music for him or her.", "tell the composer about the piece of music.", "compare the piece of music with one that the composer created.", "say that the composer created the piece of music."], "a": 3},
+{"q": "Nita and Cato settled their disagreement by compromising. This means that they", "o": ["found a third person to decide who was right.", "apologized to each other.", "each gave up something.", "decided that one of them was completely in the wrong."], "a": 2},
+{"q": "Danny does not see the necessity for buying new shoes. This means that he does not", "o": ["think he needs to buy new shoes.", "enjoy shopping for new shoes.", "have enough money for new shoes.", "like his old shoes."], "a": 0},
+{"q": "When might intervention be necessary?", "o": ["when someone needs help", "on a sunny day", "when everything is fine", "during a pleasant discussion"], "a": 0},
+{"q": "Which orbits Earth?", "o": ["Mount Everest, the tallest mountain in the world", "the Pacific Ocean", "the moon", "the South Pole"], "a": 2},
+{"q": "If two people are having an argument, why might a third person intervene?", "o": ["to settle the argument", "to tell a joke", "to learn some interesting facts", "to share an opinion"], "a": 0},
+{"q": "How could someone compromise his or her reputation for honesty?", "o": ["by telling the truth", "by lying", "by encouraging friends to tell the truth", "by discovering that someone else has lied"], "a": 1},
+{"q": "When is arbitration necessary?", "o": ["when a student does not turn in an assignment", "when people cannot settle their own dispute", "when someone gives a party", "when someone is walking home in the dark"], "a": 1},
+{"q": "Which is an abyss?", "o": ["the tallest building in the world", "the largest creature in the ocean", "the North Pole", "deep space"], "a": 3},
+{"q": "Which is an abduction?", "o": ["a kidnapping", "a car accident", "a theft", "a murder"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. abode", "o": ["building", "home", "shack", "mansion"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. attribute", "o": ["feature", "personality", "drawback", "question"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. compromise", "o": ["feud", "friendship", "organization", "settlement"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. devout", "o": ["loving", "sincere", "kind", "hopeful"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. enlighten", "o": ["exchange", "inform", "settle", "argue"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. inclined", "o": ["sloped", "zigzagged", "curved", "dropped"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. sacred", "o": ["obedient", "generous", "holy", "careful"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. abduct", "o": ["injure", "rob", "steal", "kidnap"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. necessity", "o": ["joy", "money", "luxury", "annoyance"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. enlightened", "o": ["ignorant", "bored", "disobedient", "lazy"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. distraught", "o": ["gentle", "calm", "exhausted", "religious"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. capricious", "o": ["well-meaning", "reliable", "cheerful", "careful"], "a": 1},
+{"q": "Complete the analogy: peak : high :: abyss : ___", "o": ["narrow", "deep", "irregular", "dangerous"], "a": 1},
+{"q": "Complete the analogy: settle : quarrel :: arbitrate : ___", "o": ["subject", "discussion", "enemy", "dispute"], "a": 3},
+{"q": "Complete the analogy: contented : happy :: devout : ___", "o": ["religious", "obedient", "generous", "considerate"], "a": 0},
+{"q": "Complete the analogy: tabletop : flat :: incline : ___", "o": ["deep", "rocky", "difficult", "sloping"], "a": 3}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

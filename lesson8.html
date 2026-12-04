@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 7 - Lesson 8 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 7 &mdash; Lesson 8 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L8 &nbsp;·&nbsp; Questions: 27 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L8";
+const LESSON_NUM = 8;
+const QUESTIONS = [
+{"q": "Nasal congestion usually occurs when someone", "o": ["breathes cool, fresh air.", "smells a foul odor.", "smells a lovely fragrance.", "has a cold or an allergy."], "a": 3},
+{"q": "A war casualty is a person who is", "o": ["in the armed services.", "killed or injured in a war.", "leading an army.", "fleeing a war-torn country."], "a": 1},
+{"q": "To cope with a problem is to", "o": ["try unsuccessfully to solve it.", "manage it successfully.", "worry about it constantly.", "forget about it."], "a": 1},
+{"q": "To initiate a new member is to", "o": ["ask him or her to do a certain task.", "ask him or her to lead a club or group.", "accept him or her into a club or group.", "debate whether he or she may join a club or group."], "a": 2},
+{"q": "An initiation is a", "o": ["club or group's initials.", "ceremony to bring in new members.", "club's annual banquet.", "building where a club or group meets."], "a": 1},
+{"q": "Anger smoldered in people's hearts long after the war was over. This means that people", "o": ["stopped feeling angry over time.", "showed their anger openly, though they did not fight.", "kept feeling angry, though they did not show it.", "became sick because of the war."], "a": 2},
+{"q": "Which is an example of negligence?", "o": ["planning a camping trip", "cooking over a campfire", "leaving a campfire unattended", "putting out a forest fire"], "a": 2},
+{"q": "Which is an example of congestion on city streets?", "o": ["a new highway", "a traffic jam", "new traffic signals", "very few pedestrians"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. impediment", "o": ["stone", "pedestrian", "obstacle", "battle"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. acrid", "o": ["painful", "angry", "salty", "bitter"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. congested", "o": ["relaxed", "overcrowded", "noisy", "undecided"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. impeded", "o": ["blocked", "strolled", "dismissed", "harmed"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. initiated", "o": ["continued", "started", "explored", "grouped"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. irate", "o": ["mournful", "typical", "confused", "furious"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. lax", "o": ["scratchy", "smooth", "loose", "long"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. throng", "o": ["strap", "crowd", "road", "stadium"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. headlong", "o": ["reckless", "tall", "heavy", "mammoth"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. congested", "o": ["comfortable", "well", "clear", "awake"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. inevitable", "o": ["manageable", "possible", "enjoyable", "avoidable"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. headlong", "o": ["quietly", "kindly", "cautiously", "politely"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. initiation", "o": ["welcome", "confusion", "leadership", "conclusion"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. stringent", "o": ["satisfied", "generous", "abundant", "relaxed"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. negligent", "o": ["pretty", "careful", "tidy", "kind"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. lax", "o": ["strict", "protective", "warlike", "furious"], "a": 0},
+{"q": "Complete the analogy: sprint : walk :: hurtle : ___", "o": ["drink", "move", "hear", "speak"], "a": 1},
+{"q": "Complete the analogy: cheered : applauded :: thronged : ___", "o": ["yelled", "ran", "crowded", "agitated"], "a": 2},
+{"q": "Complete the analogy: trickled : poured :: smoldered : ___", "o": ["fire", "blazed", "fiery", "coal"], "a": 1}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

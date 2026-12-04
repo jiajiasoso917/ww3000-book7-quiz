@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 7 - Lesson 18 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 7 &mdash; Lesson 18 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L18 &nbsp;·&nbsp; Questions: 30 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L18";
+const LESSON_NUM = 18;
+const QUESTIONS = [
+{"q": "Overwhelming sadness is", "o": ["easy to bear.", "not genuine.", "very strong.", "bittersweet."], "a": 2},
+{"q": "A story's theme is its", "o": ["main characters.", "setting.", "author or illustrator.", "main idea."], "a": 3},
+{"q": "Someone's perception of a problem is", "o": ["that person's solution.", "how that person understands the problem.", "how he or she reacts to the problem.", "what he or she did to create the problem."], "a": 1},
+{"q": "A prospective employee is someone an employer", "o": ["hired long ago.", "just hired.", "is likely to hire.", "recently fired."], "a": 2},
+{"q": "River water overwhelmed our canoe. The water", "o": ["flipped our canoe over.", "pushed our canoe in a circle.", "pushed our canoe quickly forward.", "damaged our canoe."], "a": 0},
+{"q": "Joni is a relative of the deceased. The deceased is someone who", "o": ["is giving a party.", "is famous.", "is critically ill.", "has recently died."], "a": 3},
+{"q": "Many European explorers and settlers oppressed the peoples they found living in the Americas. This means that the explorers and settlers", "o": ["could not communicate with Native Americans because they spoke different languages.", "unjustly used severe force to keep Native Americans down.", "paid Native Americans to work as laborers.", "studied Native American customs."], "a": 1},
+{"q": "Marcy perceived that she was unwelcome in the store. This means that she", "o": ["worried that she might be unwelcome.", "figured out that she was unwelcome.", "was unaware that she was unwelcome.", "asked if she could make a purchase."], "a": 1},
+{"q": "I felt overwhelmed by Alissa's letter. Her letter", "o": ["touched me deeply.", "was long and boring.", "did not reveal what I wanted to know.", "irritated me."], "a": 0},
+{"q": "A theme is a melody associated with", "o": ["a dance.", "a TV show or film.", "a nursery rhyme.", "a lullaby."], "a": 1},
+{"q": "In much of Europe, Jewish people were forced to live in ghettos. In this sentence, ghettos means", "o": ["certain sections of cities.", "tents.", "high-rise apartment buildings.", "farms."], "a": 0},
+{"q": "Find a SYNONYM for each bold word. acclaimed", "o": ["divided", "explained", "praised", "described"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. covet", "o": ["regret", "envy", "admire", "steal"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. formidable", "o": ["intimidating", "intelligent", "experienced", "competent"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. momentous", "o": ["occasional", "lighthearted", "significant", "momentary"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. oppressive", "o": ["sweltering", "intense", "emotional", "harsh"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. overwhelmed", "o": ["defeated", "discovered", "assisted", "shouted"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. perceived", "o": ["received", "sensed", "excused", "persuaded"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. premiere", "o": ["director", "theater", "debut", "success"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. theme", "o": ["poem", "essay", "story", "novel"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. acclaim", "o": ["gossip", "approval", "discussion", "argument"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. bigotry", "o": ["intolerance", "mischief", "depression", "aggression"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. staunch", "o": ["quiet", "wary", "usual", "faithful"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. coveted", "o": ["unprotected", "revealed", "ruined", "undesirable"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. deceased", "o": ["living", "exuberant", "repaired", "clean"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. formidable", "o": ["cheerful", "organized", "easy", "valuable"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. oppressed", "o": ["widened", "relieved", "expanded", "misinformed"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. spurn", "o": ["hide", "freeze", "mix", "welcome"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. oppression", "o": ["strength", "understanding", "freedom", "health"], "a": 2},
+{"q": "Complete the analogy: bully : aggressive :: bigot : ___", "o": ["prejudiced", "lazy", "mischievous", "unreliable"], "a": 0}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 7 - Lesson 3 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 7 &mdash; Lesson 3 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L3 &nbsp;·&nbsp; Questions: 29 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L3";
+const LESSON_NUM = 3;
+const QUESTIONS = [
+{"q": "Someone who is devoid of fear is", "o": ["paralyzed by fear.", "slightly nervous.", "not afraid at all.", "frightening."], "a": 2},
+{"q": "To heed a warning is to", "o": ["laugh at it.", "warn others.", "pay attention to it.", "post a warning sign."], "a": 2},
+{"q": "Emma was in mortal danger. This means that she", "o": ["might have been in danger.", "was in terrible danger.", "narrowly escaped danger.", "was perfectly safe."], "a": 1},
+{"q": "According to a Greek myth, Hercules was born a god but was raised among mortals. A mortal is a", "o": ["superhero.", "monster.", "talking animal.", "human being."], "a": 3},
+{"q": "Mortal beings are", "o": ["godlike.", "animals.", "human.", "killers."], "a": 2},
+{"q": "To bestow a prize on someone is to", "o": ["steal a prize from that person.", "honor that person with a prize.", "race against that person and win.", "receive a prize from that person."], "a": 1},
+{"q": "To be heedless of instructions is to", "o": ["explain instructions carefully.", "try to follow instructions.", "fail to pay attention to instructions.", "fail to understand instructions."], "a": 2},
+{"q": "To muse is to", "o": ["worry constantly.", "sleep without dreaming.", "try desperately to think of a plan.", "think quietly and carefully."], "a": 3},
+{"q": "Apple Computers pioneered personal computing. This means that Apple", "o": ["opened the way for others.", "traveled all over the world.", "began in the 1800s.", "kept its computers hidden."], "a": 0},
+{"q": "The applause subsided. It", "o": ["grew more lively.", "sounded like the ocean.", "grew more rhythmic.", "grew quieter."], "a": 3},
+{"q": "A plague is anything that causes", "o": ["enemies to become friends.", "destruction or suffering.", "inconvenience.", "confusion."], "a": 1},
+{"q": "In the 1300s, the plague killed about one-third of all Europeans. This means that they died", "o": ["of a disease.", "in a terrible war.", "of hunger.", "of old age."], "a": 0},
+{"q": "Dr. Martin Luther King Jr. was a pioneer in the Civil Rights movement. This means that he", "o": ["opened the way for others to follow.", "was a minister's assistant.", "entered the Civil Rights Movement when it was almost over.", "traveled around the country."], "a": 0},
+{"q": "Which is a benefactor?", "o": ["a grocery store shopper", "a girl who receives money for her birthday", "a boy who buys his own bicycle", "a woman who donates $500 to a school"], "a": 3},
+{"q": "Which is an admonition?", "o": ["\"Don't speak to strangers!\"", "\"What a beautiful day!\"", "\"Hello. How are you?\"", "\"May I help you carry your groceries?\""], "a": 0},
+{"q": "Find a SYNONYM for each bold word. wrathful", "o": ["sorrowful", "exhausted", "furious", "devastated"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. admonished", "o": ["explained", "warned", "inquired", "begged"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. aghast", "o": ["sleepy", "fascinated", "irritated", "shocked"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. annihilated", "o": ["attacked", "destroyed", "approached", "explored"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. devious", "o": ["sneaky", "artificial", "distasteful", "sentimental"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. plagued", "o": ["excited", "infuriated", "distressed", "questioned"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. wrath", "o": ["sorrow", "courage", "strength", "fury"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. mortal", "o": ["deep", "fatal", "deft", "vicious"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. heed", "o": ["trace", "money", "compliments", "attention"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. subsided", "o": ["splashed", "churned", "foamed", "rose"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. admonished", "o": ["greeted", "described", "praised", "organized"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. devious", "o": ["rocky", "muddy", "paved", "straight"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. heedful", "o": ["lazy", "inattentive", "mischievous", "impolite"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. unwitting", "o": ["courageous", "generous", "intentional", "trustworthy"], "a": 2}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

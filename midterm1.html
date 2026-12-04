@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 7 - Midterm Test 1 (Lessons 1&ndash;10)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 7 &mdash; Midterm Test 1 (Lessons 1&ndash;10)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: M1 &nbsp;·&nbsp; Questions: 12 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage">
+    <h2>The Gilded Age</h2>
+    <p>The United States changed dramatically after the Civil War. The war-torn nation became one of the world's economic superpowers. Starting in the late 1800s, fewer and fewer people earned their living by farming and more and more people worked in industry. At the same time, enormous wealth ended up in the hands of a few powerful people. Mark Twain called this <b>era</b> the &ldquo;Gilded Age.&rdquo; Between 1870 and 1910, millionaires like John D. Rockefeller, Andrew Carnegie, and J. Pierpont Morgan <b>acquired</b> control of many industries. To the <b>consternation</b> of other citizens, these men exerted great influence over the U.S. government. These wealthy men wanted to have free access to public land, have their businesses protected from foreign competition, and be free from government regulation.</p>
+    <p>These powerful men had many ways of achieving their goals. One thing they did was use their wealth and influence to form monopolies and trusts. A monopoly forms when one company controls a certain industry. A trust forms when several different corporations have a secret agreement to work together. Companies involved in trusts have <b>devious</b> plans to ruin other companies in the same industry. During the Gilded Age, monopolies and trusts controlled the steel and oil industries. They also controlled the railroads. <b>Ruthless</b> industrialists ran their businesses any way they liked, and they did not care who got hurt. The trusts provided the men who controlled them with huge fortunes and <b>lavish</b> lifestyles. This contrasted sharply with the <b>plight</b> of many average Americans.</p>
+    <p>Bribery was another method of control that was often used during the Gilded Age. In 1872, the Union Pacific Railroad trust made a <b>blatant</b> attempt to bribe the government by selling company stock to several lawmakers for much less than it was actually worth. This bribe was meant to stop the government from taking a close look at <b>negligent</b> building methods. Also in the 1870s, the Southern Pacific Railroad used bribery to maintain a firm grip on California. Senators, judges, and other politicians <b>capitulated</b> to the railroad's power. Southern Pacific held this control until 1911. Another way that businesses worked to get what they wanted was by having their salesmen work for political parties.</p>
+    <p>At the end of the 1800s, J.P. Morgan bought out Andrew Carnegie and founded U.S. Steel Corporation. This gigantic business was the first billion-dollar corporation ever created. It was clear that the men at the top of these monopolies and trusts had too much <b>authority</b> over the U.S. government. A strong reaction to such unfairness was <b>inevitable</b>.</p>
+  </div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "M1";
+const LESSON_NUM = 101;
+const NO_SHUFFLE = true;
+const NO_SAVE = true;
+const RESULT_LABEL = "Midterm Test 1";
+const QUESTIONS = [
+{"q": "Read this sentence from the passage. <i>Mark Twain called this <b>era</b> the &ldquo;Gilded Age.&rdquo;</i> An <b>era</b> is a", "o": ["certain period in history.", "monopoly or trust.", "book by Mark Twain.", "certain person's age."], "a": 0},
+{"q": "Read these words from the passage. <i>. . . millionaires . . . <b>acquired</b> control of many industries.</i> In this sentence, <b>acquired</b> means", "o": ["suggested.", "did not want.", "gained.", "shared."], "a": 2},
+{"q": "Read this sentence from the passage. <i>To the <b>consternation</b> of other citizens, these men exerted great influence over the U.S. government.</i> According to the passage, how did other citizens feel about the industrialists' great influence over the U.S. government?", "o": ["They were surprised and happy about it.", "They did not care about it.", "They were so angry that they were ready to start a war over it.", "They were surprised and fearful or unhappy about it."], "a": 3},
+{"q": "Read this sentence from the passage. <i>Companies involved in trusts have <b>devious</b> plans to ruin other companies in the same industry.</i> In this sentence, <b>devious</b> means", "o": ["honest and intelligent.", "secret and crafty.", "secret and courageous.", "difficult and unlikely."], "a": 1},
+{"q": "Read these words from the passage. <i>. . . <b>Ruthless</b> industrialists ran their businesses any way they liked . . .</i> <b>Ruthless</b> people are", "o": ["clever.", "generous.", "wealthy.", "merciless."], "a": 3},
+{"q": "Read this sentence from the passage. <i>The trusts provided the men who controlled them with huge fortunes and <b>lavish</b> lifestyles.</i> In this sentence, <b>lavish</b> means", "o": ["merry.", "famous.", "costly.", "private."], "a": 2},
+{"q": "Read this sentence from the passage. <i>This contrasted sharply with the <b>plight</b> of many average Americans.</i> A <b>plight</b> is a", "o": ["solitary life.", "bank account with very little money in it.", "merry life.", "difficult situation."], "a": 3},
+{"q": "Read these words from the passage. <i>In 1872, the Union Pacific Railroad trust made a <b>blatant</b> attempt to bribe the government . . .</i> A <b>blatant</b> attempt is", "o": ["honest and open.", "obvious and offensive.", "secret but well-meaning.", "secret and shameful."], "a": 1},
+{"q": "Read this sentence from the passage. <i>This bribe was meant to stop the government from taking a close look at <b>negligent</b> building methods.</i> Why did the Union Pacific Railroad want to stop the government from taking a close look at their building methods?", "o": ["They didn't want other companies to find out how to build railroads as well as they did.", "They didn't want the government to waste its time and the taxpayers' money.", "They were afraid the government would find out that they were building railroads in a careless way.", "They were afraid that the government would begin building its own railroad."], "a": 2},
+{"q": "Read these words from the passage. <i>. . . politicians <b>capitulated</b> to the railroad's power.</i> This means that the politicians", "o": ["let the railroad tell them what to do.", "were surprised by the railroad's power.", "had more power than the railroad.", "tried to take the railroad's power away."], "a": 0},
+{"q": "Read this sentence from the passage. <i>It was clear that the men at the top of these monopolies and trusts had too much <b>authority</b> over the U.S. government.</i> In this sentence, <b>authority</b> means", "o": ["expertise.", "money.", "power.", "gold."], "a": 2},
+{"q": "Read this sentence from the passage. <i>A strong reaction to such unfairness was <b>inevitable</b>.</i> This means that", "o": ["there was not going to be a reaction.", "there was no way to avoid a strong reaction.", "there was going to be a reaction, but it was going to be weak.", "it was impossible to tell if there was going to be a reaction."], "a": 1}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

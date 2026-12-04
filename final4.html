@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 7 - Final Test 4 (Lessons 1&ndash;20)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 7 &mdash; Final Test 4 (Lessons 1&ndash;20)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: F4 &nbsp;·&nbsp; Questions: 12 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage">
+    <h2>Jane Goodall, Part 2</h2>
+    <p>At first, studying wild chimps was an <b>arduous</b> task. Jane Goodall lived under <b>adverse</b> conditions in a rugged mountain rain forest. The animals fled from her in fear, but she continued to go out in the forest every day to observe them. It took months to gain close <b>proximity</b> to the chimps. On most days Jane observed them through binoculars, watching them <b>forage</b> for food. The work could be frustrating and <b>tedious</b>, but gradually the chimps got used to Jane's presence.</p>
+    <p>Goodall <b>probed</b> many aspects of chimpanzee behavior at Gombe. She got to know many different individual animals and discovered that each chimp has its own personality traits and habits. She observed chimps making tools that they used to "fish" for termites. This discovery proved <b>conclusively</b> that humans are not the only tool-making animals. Because of Goodall's research, we now know that wild chimps are <b>proficient</b> toolmakers and hunt for meat. Jane's research demonstrated that chimpanzees are more like humans than anyone had thought.</p>
+    <p>The Gombe project is still underway and remains the longest ongoing field study of any animal <b>species</b> in natural surroundings. The project has lasted for more than forty years. Most of the work is now done by Tanzanian people, and the Tanzanian government is very proud of their work.</p>
+    <p>In time, Jane saw the <b>necessity</b> of taking her message to a wider audience. In 1977, she founded the Jane Goodall Institute. The Institute's mission is to promote education, help save the <b>dwindling</b> population of wild chimps, and improve the global environment for wildlife.</p>
+    <p>Jane has written many books and received numerous awards. She gives lectures to audiences around the world, inspiring them to help save our environment. She still visits Gombe, although she does not get to spend as much time there as she would like. Her favorite kind of day at Gombe is spent following a mother chimp and her babies. Jane will follow the chimps from when they wake up in the morning until they go to bed at sunset. She clambers through the forest to follow them wherever they may go. She often has to crawl through vines on her stomach and when she is out in the field, she eats some of the same fruits as the chimps do, although not all of them taste good to humans. The work is difficult, but the forest is so beautiful and peaceful that Jane doesn't mind.</p>
+    <p>When she is not in Gombe, Jane spends her days traveling, lobbying, writing letters, and educating people about the Institute. She answers as many letters personally as she can. Jane Goodall feels that it is her <b>sacred</b> duty to help make the world a better place. There is no doubt that she has done so.</p>
+  </div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "F4";
+const LESSON_NUM = 114;
+const NO_SHUFFLE = true;
+const NO_SAVE = true;
+const RESULT_LABEL = "Final Test 4";
+const QUESTIONS = [
+{"q": "Read this sentence from the passage. <i>At first, studying wild chimps was an <b>arduous</b> task.</i> What does <b>arduous</b> mean in this passage?", "o": ["is one that someone does for pay.", "is very difficult.", "is enjoyable.", "takes many years."], "a": 1},
+{"q": "Read this sentence from the passage. <i>Jane Goodall lived under <b>adverse</b> conditions in a rugged mountain rain forest.</i> What does <b>adverse</b> mean in this passage?", "o": ["unfavorable.", "rainy.", "unfair.", "unbelievable."], "a": 0},
+{"q": "Read this sentence from the passage. <i>It took months to gain close <b>proximity</b> to the chimps.</i> What does <b>proximity</b> mean in this passage?", "o": ["become friends with them.", "get close to them.", "find out what they are like.", "read about them in books."], "a": 1},
+{"q": "Read this sentence from the passage. <i>On most days Jane observed them through binoculars, watching them <b>forage</b> for food.</i> What does <b>forage</b> mean in this passage?", "o": ["ask for it.", "grow it.", "do tricks for it.", "search for it."], "a": 3},
+{"q": "Read this sentence from the passage. <i>The work could be frustrating and <b>tedious</b>, but gradually the chimps got used to Jane's presence.</i> What does <b>tedious</b> mean in this passage?", "o": ["difficult.", "well paid.", "boring.", "easy but time-consuming."], "a": 2},
+{"q": "Read this sentence from the passage. <i>Goodall <b>probe</b>d many aspects of chimpanzee behavior at Gombe.</i> What does <b>probe</b> mean in this passage?", "o": ["examine them carefully.", "discuss them.", "write books about them.", "photograph them."], "a": 0},
+{"q": "Read this sentence from the passage. <i>This discovery proved <b>conclusively</b> that humans are not the only tool-making animals.</i> What does <b>conclusively</b> mean in this passage?", "o": ["enthusiastically.", "hesitantly.", "convincingly.", "emphatically."], "a": 2},
+{"q": "Read this sentence from the passage. <i>Because of Goodall's research, we now know that wild chimps are <b>proficient</b> toolmakers and hunt for meat.</i> What does <b>proficient</b> mean in this passage?", "o": ["are wild animals.", "are humans.", "make useless tools.", "are skilled."], "a": 3},
+{"q": "Read this sentence from the passage. <i>The Gombe project is still underway and remains the longest ongoing field study of any animal <b>species</b> in natural surroundings.</i> What does <b>species</b> mean in this passage?", "o": ["are chimpanzees.", "are apes.", "have many traits in common.", "live in the same place."], "a": 2},
+{"q": "Read this sentence from the passage. <i>In time, Jane saw the <b>necessity</b> of taking her message to a wider audience.</i> What does <b>necessity</b> mean in this passage?", "o": ["realize that it needs to be done.", "provide food and shelter for it.", "wonder whether it needs to be done.", "provide money for it."], "a": 0},
+{"q": "Read this sentence from the passage. <i>The Institute's mission is to promote education, help save the <b>dwindling</b> population of wild chimps, and improve the global environment for wildlife.</i> What does <b>dwindling</b> mean in this passage?", "o": ["chimps are extinct.", "there are fewer chimps than before.", "chimps are growing weaker.", "disease is killing many chimps."], "a": 1},
+{"q": "Read this sentence from the passage. <i>Jane Goodall feels that it is her <b>sacred</b> duty to help make the world a better place.</i> What does <b>sacred</b> mean in this passage?", "o": ["holy.", "honorable.", "difficult.", "unusual."], "a": 1}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

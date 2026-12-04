@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 7 - Lesson 2 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 7 &mdash; Lesson 2 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L2 &nbsp;·&nbsp; Questions: 28 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L2";
+const LESSON_NUM = 2;
+const QUESTIONS = [
+{"q": "A predator is a person who", "o": ["works as a police officer.", "works in a restaurant.", "lives by robbing others.", "owns a store."], "a": 2},
+{"q": "To check an object's authenticity is to find out whether it is", "o": ["genuine.", "heavy enough.", "working correctly.", "paid for."], "a": 0},
+{"q": "To devour a book is to", "o": ["read it to someone.", "read it quickly and eagerly.", "search for it in a library.", "think it is badly written."], "a": 1},
+{"q": "A predatory animal is one that", "o": ["eats plants.", "lives on land.", "kills and eats other animals.", "lives in the ocean."], "a": 2},
+{"q": "To slaughter seals is to", "o": ["kill large numbers of them.", "trap them in a net.", "put them in zoos.", "value them for their beauty."], "a": 0},
+{"q": "Mr. Beatty has a prior claim on this property. His claim", "o": ["was established before others.", "is unjustified.", "is illegal.", "is under investigation."], "a": 0},
+{"q": "Which describes a scavenger's behavior?", "o": ["eating an expensive meal in a restaurant", "setting up a relief center for homeless people", "planning ways to rebuild damaged buildings", "searching through a junk heap for usable items"], "a": 3},
+{"q": "Who shows delicacy?", "o": ["Akira, who avoids embarrassing others", "Ben, who starts arguments", "Monica, who helps children with their homework", "Zev, who eats with his elbows on the table"], "a": 0},
+{"q": "Which might someone need to authenticate?", "o": ["a garden", "a ceiling", "a storage shed", "a birth certificate"], "a": 3},
+{"q": "Which describes slaughter?", "o": ["growing wheat", "riding horses", "killing animals for food", "milking cows"], "a": 2},
+{"q": "When would you be most likely to eat a delicacy?", "o": ["at a fancy party", "every day for lunch", "at the airport", "at a hospital"], "a": 0},
+{"q": "Which creature is a scavenger?", "o": ["one that changes color when winter comes", "one that kills other animals for meat", "one that eats dead or decaying matter", "one that eats grasses and leaves"], "a": 2},
+{"q": "\"The slaughter on our nation's highways\" means", "o": ["the large amount of traffic during rush hour.", "the traffic violators on our highways.", "the many deaths that car accidents cause.", "the many laws against drunk driving."], "a": 2},
+{"q": "Find a SYNONYM for each bold word. authentic", "o": ["emotional", "true", "colorful", "sentimental"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. astute", "o": ["sturdy", "fearful", "wise", "social"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. devoured", "o": ["caught", "desired", "sipped", "ate"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. plumage", "o": ["fur", "scales", "feathers", "skin"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. slaughtered", "o": ["herded", "purchased", "ate", "killed"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. solitude", "o": ["A recklessness", "companionship", "intelligence", "willingness"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. ungainly", "o": ["generous", "smooth", "graceful", "polite"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. vulnerable", "o": ["forgiving", "joyful", "calm", "protected"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. predator", "o": ["victor", "prey", "enemy", "companion"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. derogatory", "o": ["welcoming", "thrifty", "complimentary", "generous"], "a": 2},
+{"q": "Complete the analogy: prior : later :: wider : ___", "o": ["narrower", "thicker", "taller", "heavier"], "a": 0},
+{"q": "Complete the analogy: thief : predatory :: guard : ___", "o": ["uniform", "protective", "radio", "robbery"], "a": 1},
+{"q": "Complete the analogy: scavenge : search :: purchase : ___", "o": ["buy", "eat", "return", "store"], "a": 0},
+{"q": "Complete the analogy: mythical : real :: fascinating : ___", "o": ["boring", "story", "entertaining", "interesting"], "a": 0},
+{"q": "Complete the analogy: figment : imaginary :: fact : ___", "o": ["fiction", "uncertain", "real", "reported"], "a": 2}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 7 - Lesson 19 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 7 &mdash; Lesson 19 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L19 &nbsp;·&nbsp; Questions: 31 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L19";
+const LESSON_NUM = 19;
+const QUESTIONS = [
+{"q": "To work with dispatch is to work", "o": ["carefully.", "reluctantly.", "quickly.", "for pay."], "a": 2},
+{"q": "An alternative plan is one that", "o": ["will probably not work.", "someone might follow instead of the original plan.", "no one has tried before because it is too risky.", "is foolproof."], "a": 1},
+{"q": "To act in an aloof manner is to", "o": ["be cool and unfriendly.", "be calm and steady.", "act too quickly.", "be nervous and irritable."], "a": 0},
+{"q": "The coach dispatched her assistant on an errand. She", "o": ["went with her assistant to run the errand.", "sent her assistant off on an errand.", "could not find her assistant, who was off on an errand.", "did not trust her assistant to do errands for her."], "a": 1},
+{"q": "To make a distinction between two groups is to", "o": ["keep them apart for their own good.", "recognize ways in which they differ.", "start an argument between them.", "bring them together to form a larger group."], "a": 1},
+{"q": "To participate in a school play is to", "o": ["take part in it.", "buy a ticket for it.", "criticize it.", "praise it warmly."], "a": 0},
+{"q": "Student government participants are students who", "o": ["would rather not be members of student government.", "have no student government at their school.", "take part in student government.", "go to a school that has a student government."], "a": 2},
+{"q": "Which is an example of fluctuation?", "o": ["rising and falling temperatures", "an icy winter blizzard", "three hot summer days in a row", "a rainy spring"], "a": 0},
+{"q": "Which is an example of three consecutive numbers?", "o": ["2,4,6", "6,7,8", "5,10,15", "9,7,5"], "a": 1},
+{"q": "Jill dispatched most of the left over pizza. She", "o": ["quickly finished most of it.", "threw most of it away.", "gave most of it away.", "saved most of it for later."], "a": 0},
+{"q": "Which of the following is a member of the canine family?", "o": ["dog", "cat", "mouse", "horse"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. alternatives", "o": ["jobs", "plans", "projects", "choices"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. desolate", "o": ["dark", "deserted", "dirty", "untidy"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. dispatch", "o": ["message", "story", "home", "meadow"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. distinction", "o": ["fragrance", "honor", "ending", "sound"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. endure", "o": ["upset", "fear", "bear", "flee"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. mauled", "o": ["scared", "chased", "devoured", "injured"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. alternative", "o": ["idea", "plan", "option", "project"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. fluctuated", "o": ["changed", "fluttered", "flapped", "exploded"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. endured", "o": ["hardened", "lasted", "crumbled", "divided"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. distinction", "o": ["incompetence", "curiosity", "vanity", "dishonesty"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. endurance", "o": ["nervousness", "weakness", "hostility", "impatience"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. adverse", "o": ["supportive", "usual", "quiet", "expected"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. aloof", "o": ["focused", "lowly", "intelligent", "friendly"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. compulsory", "o": ["critical", "soothing", "cheap", "optional"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. desolate", "o": ["generous", "joyful", "warm", "interested"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. grueling", "o": ["restful", "kind", "cheerful", "strong"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. robust", "o": ["dishonest", "weak", "disobedient", "sloppy"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. adverse", "o": ["lofty", "forgiving", "favorable", "round"], "a": 2},
+{"q": "Complete the analogy: feline : tiger :: canine : ___", "o": ["cat", "bark", "wolf", "growl"], "a": 2},
+{"q": "Complete the analogy: fought : battled :: dispatched : ___", "o": ["injured", "killed", "threatened", "challenged"], "a": 1}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

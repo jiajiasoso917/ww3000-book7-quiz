@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 7 - Lesson 11 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 7 &mdash; Lesson 11 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L11 &nbsp;·&nbsp; Questions: 33 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L11";
+const LESSON_NUM = 11;
+const QUESTIONS = [
+{"q": "Ballast is heavy material that", "o": ["makes a ship go faster.", "keeps a ship steady.", "stops a ship from floating away.", "works like a sailboat's sail."], "a": 1},
+{"q": "Buoyancy is the ability to", "o": ["float.", "walk.", "bend.", "jump."], "a": 0},
+{"q": "A detached home is one that is", "o": ["made of wood.", "not connected to other buildings.", "part of a large apartment complex.", "made of brick."], "a": 1},
+{"q": "To pique someone's interest is to", "o": ["arouse that person's interest.", "satisfy that person's interest.", "praise that person's interest.", "scold that person for being too interested."], "a": 0},
+{"q": "A doctor uses a probe to", "o": ["measure a patient's height.", "write a prescription.", "examine a wound.", "measure a patient's weight."], "a": 2},
+{"q": "Allison realized that it was growing dark. In this sentence, realized means", "o": ["felt worried.", "felt glad.", "became aware.", "felt amazed."], "a": 2},
+{"q": "If one nation is in an others sphere, it means that", "o": ["both nations are equally powerful.", "both nations are weak.", "one nation has some power over the other.", "the two nations share a common government."], "a": 2},
+{"q": "The flood submerged the town. This means that the flood", "o": ["ruined the town.", "did not quite reach the town.", "covered the town with mud.", "covered the town with water."], "a": 3},
+{"q": "Ultimate decision-making power is", "o": ["a moderate amount.", "the greatest possible amount.", "illegal.", "unfair."], "a": 1},
+{"q": "What does the following sentence mean? \"Tressy is the ultimate in hair-care products!\"", "o": ["\"Tressy is the best hair-care product.\"", "\"Tressy is a new and effective hair-care product.\"", "\"Tressy is the most economical hair-care product.\"", "\"Tressy is the most popular hair-care product.\""], "a": 0},
+{"q": "Which of these might cause a rupture in a sidewalk?", "o": ["chalk drawings", "litter such as candy wrappers", "fallen leaves", "an earthquake"], "a": 3},
+{"q": "To realize a goal is to", "o": ["set a goal for yourself.", "reach your goal.", "hope that your dream will come true.", "work to reach your goal."], "a": 1},
+{"q": "No one remembers the reason for the two families' rupture. In this sentence, rupture means", "o": ["break in friendly relations.", "argument.", "decision.", "first meeting."], "a": 0},
+{"q": "Find a SYNONYM for each bold word. eerie", "o": ["fascinating", "afraid", "deafening", "strange"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. fathom", "o": ["describe", "understand", "express", "explain"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. probed", "o": ["prodded", "slapped", "kicked", "waved"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. tedium", "o": ["exhaustion", "boredom", "neatness", "length"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. ultimate", "o": ["admirable", "beloved", "painful", "final"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. ruptured", "o": ["rusted", "widened", "lengthened", "split"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. sphere", "o": ["triangle", "ball", "cube", "universe"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. probe", "o": ["crime", "detective", "investigation", "criminal"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. pique", "o": ["dismay", "resentment", "sorrow", "amazement"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. buoyant", "o": ["organized", "gloomy", "stubborn", "informative"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. detach", "o": ["open", "defend", "create", "attach"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. tedious", "o": ["beautiful", "silky", "fascinating", "kind"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. unscathed", "o": ["frightened", "bothered", "expanded", "destroyed"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. detached", "o": ["gentle", "calm", "bored", "involved"], "a": 3},
+{"q": "Complete the analogy: heavy : sink :: buoyant : ___", "o": ["boat", "float", "harbor", "water"], "a": 1},
+{"q": "Complete the analogy: stagger : walk :: clamber : ___", "o": ["swim", "stretch", "sleep", "climb"], "a": 3},
+{"q": "Complete the analogy: rip : tear :: probe : ___", "o": ["describe", "examine", "imagine", "instruct"], "a": 1},
+{"q": "Complete the analogy: cylindrical : pipe :: spherical : ___", "o": ["circle", "globe", "bat", "cube"], "a": 1},
+{"q": "Complete the analogy: surface : rise :: submerge : ___", "o": ["sink", "roll", "swirl", "float"], "a": 0},
+{"q": "Complete the analogy: mile : distance :: fathom : ___", "o": ["width", "length", "weight", "depth"], "a": 3}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

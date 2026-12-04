@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 7 - Lesson 10 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 7 &mdash; Lesson 10 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L10 &nbsp;·&nbsp; Questions: 25 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L10";
+const LESSON_NUM = 10;
+const QUESTIONS = [
+{"q": "To avert your eyes is to", "o": ["blink them repeatedly.", "open them.", "shut them.", "turn them away."], "a": 3},
+{"q": "Someone with a nimble mind is", "o": ["clever.", "suspicious.", "lazy.", "disorganized."], "a": 0},
+{"q": "A person's plight is", "o": ["his or her personality.", "his or her family.", "a difficult situation he or she is in.", "a school or college he or she attends."], "a": 2},
+{"q": "The lion mutilated its prey. It", "o": ["hid from its prey.", "chased its prey.", "smelled its prey.", "tore its prey apart."], "a": 3},
+{"q": "Mona's behavior verges on the ridiculous. This means that she behaves in a manner that is", "o": ["absolutely ridiculous.", "not at all ridiculous.", "close to ridiculous.", "unkind."], "a": 2},
+{"q": "Which is an aquatic sport?", "o": ["baseball", "swimming", "gymnastics", "basketball"], "a": 1},
+{"q": "Which of these would you be most likely to do blithely?", "o": ["study for an important test", "work out at soccer practice", "babysit your little brother", "play Frisbee in the park with friends on a summer day"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. lethal", "o": ["flawed", "critical", "deadly", "rough"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. assertion", "o": ["response", "question", "declaration", "excuse"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. blithe", "o": ["kind", "cheerful", "generous", "beautiful"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. monitored", "o": ["watched", "taught", "scolded", "criticized"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. verge", "o": ["cliff", "beginning", "edge", "ending"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. vigilant", "o": ["frightened", "strong", "emotional", "watchful"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. assertive", "o": ["interested", "curious", "bold", "angry"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. blithe", "o": ["cautious", "ashamed", "curious", "extraordinary"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. averted", "o": ["calmed", "caused", "comforted", "mourned"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. dwindled", "o": ["harmed", "released", "pitied", "grew"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. nimble", "o": ["clumsy", "disobedient", "disorganized", "dilapidated"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. docile", "o": ["startling", "disobedient", "lazy", "cranky"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. bleak", "o": ["strenuous", "reliable", "hopeful", "healthy"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. asserted", "o": ["began", "revealed", "denied", "divided"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. bleak", "o": ["violent", "noisy", "strong", "sunny"], "a": 3},
+{"q": "Complete the analogy: terrestrial : land :: aquatic : ___", "o": ["mountains", "whale", "water", "sand"], "a": 2},
+{"q": "Complete the analogy: computer : monitor :: television : ___", "o": ["program", "cable", "channel", "screen"], "a": 3},
+{"q": "Complete the analogy: swift : antelope :: ponderous : ___", "o": ["hippo", "cat", "snake", "mouse"], "a": 0}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

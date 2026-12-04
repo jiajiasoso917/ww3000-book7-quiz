@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 7 - Lesson 1 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 7 &mdash; Lesson 1 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L1 &nbsp;·&nbsp; Questions: 29 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L1";
+const LESSON_NUM = 1;
+const QUESTIONS = [
+{"q": "A trek is a long, difficult", "o": ["journey.", "discussion.", "test.", "project."], "a": 0},
+{"q": "When rain abates, it", "o": ["freezes.", "begins to stop.", "causes floods.", "pours down steadily."], "a": 1},
+{"q": "An agent is someone who", "o": ["works in a restaurant.", "acts in movies.", "does business for others.", "has very good manners."], "a": 2},
+{"q": "A group referred to as \"the authorities\" include", "o": ["all citizens.", "police officers.", "pet owners.", "store owners."], "a": 1},
+{"q": "A disease that is epidemic", "o": ["has no cure.", "is limited to children.", "is not serious.", "spreads rapidly."], "a": 3},
+{"q": "An estimate is", "o": ["a careful guess.", "a large amount of money.", "a person's weight.", "a person's height."], "a": 0},
+{"q": "To acknowledge a rule is to", "o": ["create it.", "admit that it exists.", "reveal it to others.", "enforce it."], "a": 1},
+{"q": "To evict someone from an apartment is to", "o": ["force him or her to move out.", "rent the apartment to him or her.", "buy the apartment from him or her.", "furnish the apartment for him or her."], "a": 0},
+{"q": "Jack's comment is irrelevant to our discussion. This means his comment", "o": ["may cause an argument.", "will bring our discussion to an end.", "adds interest to our discussion.", "has nothing to do with our discussion."], "a": 3},
+{"q": "Which describes a sham?", "o": ["visiting a doctor", "pretending to be sick", "having a serious illness", "hoping a sick friend will get well soon"], "a": 1},
+{"q": "Which of the following is a cleaning agent?", "o": ["cleaning powder", "a dirty home", "a spotless home", "someone who prefers cleanliness"], "a": 0},
+{"q": "Which describes an epidemic?", "o": ["thousands of people sick with the flu", "three family members with colds", "scientists developing new medications", "a medication that relieves flu symptoms"], "a": 0},
+{"q": "Which is most likely to be devastating?", "o": ["a light snowfall", "a flood", "overcast skies", "spring weather"], "a": 1},
+{"q": "Who has the most authority in a school?", "o": ["the principal", "students", "cafeteria employees", "the kindergarten teacher"], "a": 0},
+{"q": "How might you acknowledge a gift?", "o": ["by tearing off the wrapping paper", "by writing a thank-you note", "by delivering it to someone's home", "by wrapping it very carefully"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. impartial", "o": ["careful", "generous", "intelligent", "fair"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. acknowledged", "o": ["skilled", "recognized", "available", "fascinating"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. authority", "o": ["businessperson", "student", "owner", "expert"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. devastation", "o": ["melancholy", "evil", "destruction", "fury"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. estimated", "o": ["knew", "hoped", "wondered", "figured"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. infuriated", "o": ["angered", "implored", "saddened", "influenced"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. precision", "o": ["decision", "estimation", "exactness", "education"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. shammed", "o": ["joked", "schemed", "pretended", "concealed"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. trekked", "o": ["performed", "proved", "fought", "traveled"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. devastate", "o": ["group", "repair", "examine", "discuss"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. unabated", "o": ["heavy", "generous", "decreasing", "moderate"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. industrious", "o": ["cozy", "sunny", "contented", "lazy"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. precise", "o": ["distasteful", "unkind", "uncomfortable", "inaccurate"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. sham", "o": ["exquisite", "genuine", "silky", "expensive"], "a": 1}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

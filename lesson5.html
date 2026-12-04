@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 7 - Lesson 5 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 7 &mdash; Lesson 5 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L5 &nbsp;·&nbsp; Questions: 29 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L5";
+const LESSON_NUM = 5;
+const QUESTIONS = [
+{"q": "To administer first aid is to", "o": ["treat someone using first aid.", "teach someone first-aid techniques.", "read a brochure about first aid.", "create a poster showing safety rules."], "a": 0},
+{"q": "To agitate water is to", "o": ["freeze it.", "drink it.", "stir it slowly.", "churn it violently."], "a": 3},
+{"q": "Citrus fruits include", "o": ["apples and bananas.", "peaches, pears, and plums.", "oranges, lemons, and limes.", "blackberries and blueberries."], "a": 2},
+{"q": "A student is most likely to disrupt the class by", "o": ["completing an assignment.", "participating in a class discussion.", "talking out of turn.", "staying in during recess."], "a": 2},
+{"q": "Indifferent health is", "o": ["neither very poor nor excellent.", "excellent.", "very poor.", "very good."], "a": 0},
+{"q": "To toil up a mountain is to", "o": ["climb it safely.", "climb it with difficulty.", "drive to the top.", "cycle to the top."], "a": 1},
+{"q": "Which is an urgent message?", "o": ["\"You have a dentist appointment tomorrow at four o'clock\"", "\"Please call home right away!\"", "\"I hope you can come to my party on Saturday\"", "\"We are almost out of milk. Please buy some\""], "a": 1},
+{"q": "Which is most strenuous?", "o": ["carrying heavy trash cans", "typing on a computer keyboard", "taking a stroll", "playing catch"], "a": 0},
+{"q": "She had no choice but to accept a menial job. Her job was", "o": ["interesting and rewarding.", "exciting and fun-filled.", "challenging and high-paying.", "low-level and low-paying."], "a": 3},
+{"q": "How can people fight illiteracy?", "o": ["by avoiding arguments with others", "by teaching others to read and write", "by visiting a doctor for regular check-ups", "by getting plenty of exercise"], "a": 1},
+{"q": "Where could you find citrus fruit?", "o": ["on orange trees", "in a bowl of apples", "on oak trees", "in a glass of tomato juice"], "a": 0},
+{"q": "To agitate for new laws is to", "o": ["stir up support for them.", "pass them.", "oppose them.", "decide whether they are fair."], "a": 0},
+{"q": "Find a SYNONYM for each bold word. disruption", "o": ["disturbance", "dishonor", "distrust", "distinction"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. administer", "o": ["preach", "explain", "teach", "manage"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. capitulated", "o": ["battled", "escaped", "surrendered", "pleaded"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. disrupt", "o": ["interrupt", "command", "control", "organize"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. respite", "o": ["refreshment", "enjoyment", "pause", "amusement"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. strenuous", "o": ["vigorous", "curious", "generous", "reasonable"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. toil", "o": ["difficulty", "exhaustion", "labor", "worker"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. adequate", "o": ["rough", "plain", "unattractive", "insufficient"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. agitated", "o": ["renovated", "amused", "interested", "soothed"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. disruptive", "o": ["kind", "cooperative", "generous", "intelligent"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. hovel", "o": ["shed", "home", "mansion", "building"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. indifferent", "o": ["intelligent", "educated", "reasonable", "concerned"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. permanent", "o": ["temporary", "dilapidated", "devastated", "distressed"], "a": 0},
+{"q": "Complete the analogy: lemon : citrus :: spaghetti : ___", "o": ["thin", "pasta", "restaurant", "meatball"], "a": 1},
+{"q": "Complete the analogy: illiterate : books :: deaf : ___", "o": ["paintings", "warmth", "food", "music"], "a": 3},
+{"q": "Complete the analogy: work : toil :: eat : ___", "o": ["predator", "devour", "lion", "drink"], "a": 1},
+{"q": "Complete the analogy: urgency : action :: exhaustion : ___", "o": ["heat", "effort", "rest", "tired"], "a": 2}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

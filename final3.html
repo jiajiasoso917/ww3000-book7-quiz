@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 7 - Final Test 3 (Lessons 1&ndash;20)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 7 &mdash; Final Test 3 (Lessons 1&ndash;20)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: F3 &nbsp;·&nbsp; Questions: 12 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage">
+    <h2>Jane Goodall, Part 1</h2>
+    <p>Jane Goodall is one of the world&rsquo;s most <b>acclaimed</b> wildlife scientists. Her <b>pioneering</b> work with African chimpanzees changed the way we look at animals and ourselves. In 1995, the National Geographic Society awarded her its <b>coveted</b> Hubbard Medal &ldquo;for tirelessly defending the natural world we share.&rdquo; Today Goodall continues to <b>enlighten</b> people about Earth&rsquo;s fragile environment. Goodall shares a message of hope and urges others to <b>participate</b> in environmental protection.</p>
+    <p>Jane Goodall was born in London, England, on April 3, 1934 and grew up in Bournemouth, England, which is on the southern coast. For her second birthday, she received a lifelike toy chimpanzee. The chimp was named Jubilee after a baby chimp that had been born at the London Zoo. Family friends thought that the toy would scare such a young child, but Jane fell in love with it and still has it in her home today. Maybe it was this beloved toy that first <b>piqued</b> Jane&rsquo;s interest in chimps.</p>
+    <p>As a young girl, her favorite books and stories were about animals, and by age eleven, she dreamed of going to Africa to study wildlife. In those days, most parents would not have been <b>receptive</b> to such an idea. At that time, young girls were supposed to dream of marriage, not scientific studies. Jane&rsquo;s mother was different. She encouraged Jane to <b>realize</b> her goal through hard work.</p>
+    <p>Jane was not afraid of hard work. She first went to secretarial school and then worked for a documentary film company. Eventually, a friend invited her to Kenya. To save money for the fare, Jane worked as a waitress and by the age of twenty-three had saved enough to make the journey to Africa by boat. When she arrived in Africa, she contacted famous anthropologist Louis Leakey, who was so impressed with Jane&rsquo;s knowledge about Africa and animals that he hired her to be his assistant. Jane worked with Leakey and his wife Mary at Olduvai Gorge in Kenya, where they studied fossils.</p>
+    <p>Jane enjoyed her work at Olduvai Gorge, but she wanted to study live animals. Dr. Leakey approached her about studying wild chimpanzees on the shores of Lake Tanganyika. Jane was thrilled at the idea. At first the local authorities at the lake were <b>incredulous</b>. They resisted the idea of a <b>naive</b> young woman living among wild animals. But once they <b>perceived</b> how capable she was, they agreed to let Jane begin her study. In July 1960, the <b>intrepid</b> twenty-six-year-old arrived at Gombe National Park in Tanganyika&mdash;now Tanzania. (In Part 2 you will learn what she discovered there.)</p>
+  </div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "F3";
+const LESSON_NUM = 113;
+const NO_SHUFFLE = true;
+const NO_SAVE = true;
+const RESULT_LABEL = "Final Test 3";
+const QUESTIONS = [
+{"q": "Read this sentence from the passage. <i>Jane Goodall is one of the world&rsquo;s most <b>acclaimed</b> wildlife scientists.</i> In this sentence, <b>acclaimed</b> means", "o": ["skilled.", "fascinating.", "praised.", "famous."], "a": 2},
+{"q": "Read this sentence from the passage. <i>Her <b>pioneering</b> work with African chimpanzees changed the way we look at animals and ourselves.</i> In this sentence, <b>pioneering</b> means", "o": ["courageous.", "opening the way for others.", "brilliant.", "sharing knowledge with others."], "a": 1},
+{"q": "Read these words from the passage. <i>... the National Geographic Society awarded her its <b>coveted</b> Hubbard Medal ...</i> In this sentence, <b>coveted</b> means", "o": ["prized.", "costly.", "annual.", "silver."], "a": 0},
+{"q": "Read this sentence from the passage. <i>Today Goodall continues to <b>enlighten</b> people about Earth&rsquo;s fragile environment.</i> In this sentence, <b>enlighten</b> means", "o": ["praise.", "ask.", "scold.", "teach."], "a": 3},
+{"q": "Read these words from the passage. <i>Goodall ... urges others to <b>participate</b> in environmental protection.</i> This means that Goodall urges others to", "o": ["help protect the environment.", "lead environmental protection groups.", "give lectures on environmental protection.", "discuss environmental protection."], "a": 0},
+{"q": "Read this sentence from the passage. <i>Maybe it was this beloved toy that first <b>piqued</b> Jane&rsquo;s interest in chimps.</i> To <b>pique</b> someone&rsquo;s interest is to", "o": ["find out whether he or she is interested.", "excite or arouse that person&rsquo;s interest.", "tell him or her some interesting news.", "think he or she has an interesting personality."], "a": 1},
+{"q": "Read this sentence from the passage. <i>In those days, most parents would not have been <b>receptive</b> to such an idea.</i> This means that most parents would not have been", "o": ["willing and able to consider such an idea.", "able to understand the idea.", "able to refuse the idea.", "able to pay for the idea."], "a": 0},
+{"q": "Read this sentence from the passage. <i>She encouraged Jane to <b>realize</b> her goal through hard work.</i> In this sentence, <b>realize</b> means", "o": ["dream about.", "set.", "make happen.", "discover."], "a": 2},
+{"q": "Read this sentence from the passage. <i>At first the local authorities at the lake were <b>incredulous</b>.</i> This means that the authorities were", "o": ["incredible.", "skeptical.", "not very helpful.", "angry."], "a": 1},
+{"q": "Read this sentence from the passage. <i>They resisted the idea of a <b>naive</b> young woman living among wild animals.</i> In this sentence, <b>naive</b> means", "o": ["inexperienced.", "beautiful.", "frail.", "silly."], "a": 0},
+{"q": "Read this sentence from the passage. <i>But once they <b>perceived</b> how capable she was, they agreed to let Jane begin her study.</i> In this sentence, <b>perceived</b> means", "o": ["explained.", "learned from others.", "asked.", "figured out."], "a": 3},
+{"q": "Read this sentence from the passage. <i>In July 1960, the <b>intrepid</b> twenty-six-year-old arrived at Gombe National Park in Tanganyika&mdash;now Tanzania.</i> In this sentence, <b>intrepid</b> means", "o": ["experienced.", "skilled.", "excited.", "courageous."], "a": 3}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

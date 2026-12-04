@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 7 - Lesson 15 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 7 &mdash; Lesson 15 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L15 &nbsp;·&nbsp; Questions: 30 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L15";
+const LESSON_NUM = 15;
+const QUESTIONS = [
+{"q": "To speak impromptu is to", "o": ["make a congratulatory speech.", "give a lecture to a large group.", "make a political speech.", "speak without preparation."], "a": 3},
+{"q": "Someone with a subtle mind", "o": ["suffered a brain injury.", "has higher than average intelligence.", "can understand fine shades of meaning.", "understands only simple ideas."], "a": 2},
+{"q": "A full complement of trading cards means", "o": ["about one dozen trading cards.", "about fifty trading cards.", "the number of cards in a complete set.", "a few special trading cards."], "a": 2},
+{"q": "Leo's black shoes complemented his fancy outfit. This means that his shoes", "o": ["completed his outfit perfectly.", "were the best part of his outfit.", "clashed with the colors he was wearing.", "were too plain for his outfit."], "a": 0},
+{"q": "A printer and monitor are two component parts of a computer system. This means that a printer and monitor", "o": ["are less important than the other parts of a computer system.", "help to form a computer system.", "are separate from a computer system.", "are always sold together."], "a": 1},
+{"q": "The smell of the sea conjures up memories of summer. In this sentence, conjures up means", "o": ["does a magic trick.", "brings back.", "describes.", "confuses."], "a": 1},
+{"q": "Please oblige me by keeping quiet for a few minutes. In this sentence, oblige me means", "o": ["earn my gratitude.", "calm me down.", "allow me to sleep.", "surprise me."], "a": 0},
+{"q": "French painters receive emphasis in many modern art books. In this sentence, emphasis means", "o": ["special attention.", "excessive praise.", "criticism.", "too little attention."], "a": 0},
+{"q": "A vocational school's main purpose is to", "o": ["give students a chance to meet new people.", "train students for careers.", "teach recreational activities such as boating.", "give students a high school education."], "a": 1},
+{"q": "The singer obliged her audience with three encores. In this sentence, obliged means", "o": ["bored.", "excited.", "repaid.", "granted a favor."], "a": 3},
+{"q": "Which is the best example of subtlety?", "o": ["an apple's red color", "slight sadness in a piece of music", "a baby's soft skin", "the warmth of the sun"], "a": 1},
+{"q": "Which of these could be a nice complement to a summer cookout?", "o": ["ants", "a phone call", "a thunderstorm", "a clear blue sky"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. component", "o": ["part", "motor", "system", "power"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. emphasized", "o": ["explained", "mentioned", "detailed", "stressed"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. homage", "o": ["attention", "interest", "tribute", "money"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. medley", "o": ["mix", "item", "purchase", "knickknack"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. obliged", "o": ["summoned", "requested", "excused", "required"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. emphatic", "o": ["irritable", "forceful", "obnoxious", "courageous"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. pretentious", "o": ["showy", "mysterious", "secretive", "elegant"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. vocation", "o": ["recreation", "concentration", "exploration", "occupation"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. rustic", "o": ["broken", "rough", "rusty", "sloppy"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. warble", "o": ["bubble", "wobble", "sing", "dance"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. impromptu", "o": ["dismal", "tardy", "planned", "ordinary"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. lush", "o": ["rocky", "barren", "uncomfortable", "impoverished"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. prowess", "o": ["tardiness", "disobedience", "laziness", "incompetence"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. rustic", "o": ["noisy", "stressful", "urban", "residential"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. subtle", "o": ["obvious", "plain", "ordinary", "steady"], "a": 0},
+{"q": "Complete the analogy: collage : pictures :: medley : ___", "o": ["poems", "songs", "stories", "sculptures"], "a": 1},
+{"q": "Complete the analogy: inventing : imagination :: conjuring : ___", "o": ["magic", "cooking", "creativity", "talent"], "a": 0},
+{"q": "Complete the analogy: urban : city :: rustic : ___", "o": ["simple", "farmer", "cow", "country"], "a": 3}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

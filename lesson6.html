@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 7 - Lesson 6 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 7 &mdash; Lesson 6 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L6 &nbsp;·&nbsp; Questions: 29 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L6";
+const LESSON_NUM = 6;
+const QUESTIONS = [
+{"q": "An addict has a strong desire", "o": ["to get a good education.", "for a habit-forming substance.", "for success.", "for a family."], "a": 1},
+{"q": "To confront someone with a crime is to", "o": ["wonder about that person's honesty.", "forgive that person.", "steal from that person.", "accuse that person."], "a": 3},
+{"q": "When a television show debuts,", "o": ["actors audition for it.", "it is shown for the first time.", "it comes back for a second season.", "it goes off the air."], "a": 1},
+{"q": "A blatant attempt to sell products to children is", "o": ["an honest and open attempt.", "a sneaky but successful attempt.", "an obvious and shameless attempt.", "a well-intentioned but unsuccessful attempt."], "a": 2},
+{"q": "A school's enrollment is", "o": ["its registration week.", "the person in charge of registration.", "the number of teachers and other employees who work there.", "the number of students who are registered there."], "a": 3},
+{"q": "To misbehave with impunity is to behave badly", "o": ["on purpose.", "without fear of being punished.", "without meaning to.", "in order to teach someone a lesson."], "a": 1},
+{"q": "To retort is to answer", "o": ["very politely.", "in a quick or clever way.", "slowly and thoughtfully.", "only \"yes\" or \"no.\""], "a": 1},
+{"q": "I'm addicted to that TV show. This means that I", "o": ["never watch that show.", "can't stand to miss that show when it's on.", "encourage other people to watch the show.", "watch it when I'm home but don't really care if I miss it."], "a": 1},
+{"q": "A three-year stint in the Navy means three years devoted to serving in", "o": ["the Navy.", "a three-year break from Navy service.", "three years spent researching the Navy.", "three years as a Navy captain."], "a": 0},
+{"q": "To stint on luxuries is to", "o": ["enjoy luxuries very much.", "limit luxuries.", "have no luxuries at all.", "dream of luxuries."], "a": 1},
+{"q": "Which is an example of intimidation?", "o": ["scaring people into giving up their rights", "passing laws that limit people's rights", "passing laws that give people new rights", "fearing bad weather such as thunderstorms"], "a": 0},
+{"q": "Which is addictive?", "o": ["a doctor who treats people with drug habits", "a person who has a drug habit", "a drug treatment center", "a habit-forming drug"], "a": 3},
+{"q": "A pop-music addict is", "o": ["a store that sells CDs.", "a musician who records CDs.", "a person who is enthusiastic about pop music.", "a photograph of a popular musician."], "a": 2},
+{"q": "Find a SYNONYM for each bold word. aspires", "o": ["discovers", "explores", "seeks", "wonders"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. bias", "o": ["explain", "teach", "organize", "influence"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. enroll", "o": ["register", "succeed", "attend", "participate"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. flustered", "o": ["cheered", "infuriated", "confused", "soothed"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. intimidated", "o": ["bullied", "requested", "coaxed", "pleaded"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. retort", "o": ["comment", "reply", "exclamation", "whisper"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. stint", "o": ["stinginess", "unwillingness", "limit", "strictness"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. aspiration", "o": ["medication", "treatment", "education", "ambition"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. biased", "o": ["hard-working", "honest", "impartial", "reliable"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. candid", "o": ["envious", "stingy", "furious", "secretive"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. intensified", "o": ["faded", "whispered", "sickened", "stumbled"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. obnoxious", "o": ["spicy", "pleasant", "intense", "plain"], "a": 1},
+{"q": "Complete the analogy: confront : flee :: win : ___", "o": ["triumph", "outnumber", "fight", "lose"], "a": 3},
+{"q": "Complete the analogy: finale : last :: debut : ___", "o": ["first", "performance", "second", "public"], "a": 0},
+{"q": "Complete the analogy: illiteracy : education :: addiction : ___", "o": ["drug", "treatment", "habit-forming", "desire"], "a": 1},
+{"q": "Complete the analogy: get-together : friendly :: confrontation : ___", "o": ["meeting", "hostile", "pleasant", "peaceful"], "a": 1}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

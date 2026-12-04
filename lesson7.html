@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 7 - Lesson 7 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 7 &mdash; Lesson 7 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L7 &nbsp;·&nbsp; Questions: 27 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L7";
+const LESSON_NUM = 7;
+const QUESTIONS = [
+{"q": "Someone who lies prostrate is", "o": ["not telling the truth.", "lying flat.", "curled up in a ball.", "on the floor."], "a": 1},
+{"q": "To gratify someone's request is to give that person what he or she", "o": ["asked for.", "ask that person what he or she would like.", "believe that he or she is too greedy.", "ignore his or her request."], "a": 0},
+{"q": "To pluck an apple is to", "o": ["find it delicious.", "give it to someone.", "pick it.", "receive it."], "a": 2},
+{"q": "To ponder a question is to", "o": ["ask it.", "answer it.", "think it over quickly.", "think it over carefully."], "a": 3},
+{"q": "Where is someone most likely to lie prostrate to show respect?", "o": ["in front of a king", "in a court of law", "in the supermarket", "at a baseball game"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. beseech", "o": ["scream", "command", "beg", "suggest"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. delectable", "o": ["delicious", "spicy", "hot", "juicy"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. garland", "o": ["flower", "wreath", "leaf", "tree"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. gratifying", "o": ["surprising", "unusual", "exquisite", "pleasing"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. impetuous", "o": ["mischievous", "hasty", "unfeeling", "unreasonable"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. lavish", "o": ["gorgeous", "decorated", "costly", "enjoyable"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. privilege", "o": ["wealth", "advantage", "beauty", "generosity"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. rapture", "o": ["imprisonment", "nervousness", "curiosity", "delight"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. gratified", "o": ["uneducated", "puzzled", "frightened", "disappointed"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. lavish", "o": ["cold", "inadequate", "distasteful", "uncomfortable"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. pluck", "o": ["cowardice", "malice", "envy", "laziness"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. privileged", "o": ["chilly", "rough", "dilapidated", "deprived"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. prostrate", "o": ["attractive", "energized", "intelligent", "organized"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. revelry", "o": ["daydreaming", "studying", "wondering", "mourning"], "a": 3},
+{"q": "Complete the analogy: cowardice : courage :: haughtiness : ___", "o": ["silence", "beauty", "smoothness", "humility"], "a": 3},
+{"q": "Complete the analogy: shear : sheep :: pluck : ___", "o": ["courageous", "farmer", "chicken", "cluck"], "a": 2},
+{"q": "Complete the analogy: lavished : deprived :: ___ : ___", "o": ["loathed : hated", "preserved : destroyed", "desired : craved", "pardon : forgive"], "a": 1},
+{"q": "Complete the analogy: beat : drum :: pluck : ___", "o": ["fight", "piano", "rice", "harp"], "a": 3},
+{"q": "Complete the analogy: generous : stingy :: plucky : ___", "o": ["conceited", "courageous", "cowardly", "hero"], "a": 2},
+{"q": "Complete the analogy: invention : creative :: whim : ___", "o": ["fanciful", "tasty", "fancy", "expensive"], "a": 0},
+{"q": "Complete the analogy: enthusiastic : excited :: haughty : ___", "o": ["contempt", "proud", "king", "lowly"], "a": 1},
+{"q": "Complete the analogy: joy : wedding :: consternation : ___", "o": ["weekday", "accident", "weekend", "holiday"], "a": 1}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

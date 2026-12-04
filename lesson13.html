@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 7 - Lesson 13 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 7 &mdash; Lesson 13 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L13 &nbsp;·&nbsp; Questions: 23 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L13";
+const LESSON_NUM = 13;
+const QUESTIONS = [
+{"q": "A story's climax is its", "o": ["beginning.", "ending.", "highest point.", "worst part."], "a": 2},
+{"q": "To endorse a check is to", "o": ["pay for a purchase by check.", "receive a check in the mail.", "give someone his or her paycheck.", "sign the back of a check before cashing it."], "a": 3},
+{"q": "A strait is a narrow body of water that", "o": ["connects two larger bodies of water.", "flows into a lake.", "flows down a mountain into a valley.", "flows into a waterfall."], "a": 0},
+{"q": "A company pays a celebrity to endorse its cereal. This means that the company pays the celebrity to", "o": ["help design cereal boxes.", "appear in cereal advertisements.", "figure out how healthy the cereal is.", "help invent a cartoon character to advertise the cereal."], "a": 1},
+{"q": "My weeklong vacation left me feeling zestful. My vacation made me feel", "o": ["tired and cranky.", "rested and relaxed.", "sad and lonely.", "joyful and excited."], "a": 3},
+{"q": "Find a SYNONYM for each bold word. arduous", "o": ["steep", "rocky", "difficult", "long"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. canny", "o": ["humorous", "jolly", "wealthy", "shrewd"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. endorse", "o": ["describe", "support", "examine", "question"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. exuberance", "o": ["fury", "cowardice", "enthusiasm", "contentment"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. kindling", "o": ["relatives", "sticks", "decorations", "children"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. lucrative", "o": ["thrifty", "businesslike", "comfortable", "profitable"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. mentor", "o": ["adviser", "parent", "employer", "worker"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. personable", "o": ["vain", "pleasing", "self-confident", "unusual"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. proficient", "o": ["elderly", "energetic", "skilful", "interested"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. straits", "o": ["pleading", "trouble", "weeping", "luck"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. zest", "o": ["excitement", "danger", "challenge", "fear"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. kindled", "o": ["explained", "expressed", "organized", "piqued"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. exuberant", "o": ["obedient", "cautious", "organized", "gloomy"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. intrepid", "o": ["lazy", "exhausted", "cowardly", "disorganized"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. proficiency", "o": ["disobedience", "inability", "hunger", "exhaustion"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. scanty", "o": ["delicious", "juicy", "plentiful", "spicy"], "a": 2},
+{"q": "Complete the analogy: interest : obsession :: liking : ___", "o": ["adoration", "disapproval", "hobby", "acquaintance"], "a": 0},
+{"q": "Complete the analogy: introduce : topic :: kindle : ___", "o": ["warmth", "smoke", "water", "fire"], "a": 3}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

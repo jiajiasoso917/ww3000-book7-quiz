@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 7 - Lesson 4 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 7 &mdash; Lesson 4 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L4 &nbsp;·&nbsp; Questions: 29 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L4";
+const LESSON_NUM = 4;
+const QUESTIONS = [
+{"q": "If two fingerprints correspond, they", "o": ["come from members of the same family.", "match.", "are smeared.", "are not identical."], "a": 1},
+{"q": "To inherit money is to", "o": ["save it.", "earn it.", "receive it from someone who has died.", "give it to workers who have earned it."], "a": 2},
+{"q": "Renovation on the building will begin next week. Next week workers will begin", "o": ["making the building look like new.", "tearing the building down.", "moving furniture into the building.", "making plans for a brand-new building."], "a": 0},
+{"q": "Little children require constant supervision. This means that adults must", "o": ["give them lots of freedom.", "watch and direct them.", "give them art supplies.", "teach them to read."], "a": 1},
+{"q": "The computer club comprises fifty-seven members. This means that the club", "o": ["consists of fifty-seven members.", "has lost fifty-seven members.", "needs fifty-seven more members.", "has given awards to fifty-seven members."], "a": 0},
+{"q": "The city's latitude is 110 degrees north. This means that the city is located", "o": ["110 degrees south of the equator.", "110 degrees north of the equator.", "110 degrees west of the international date line.", "110 degrees east of the international date line."], "a": 1},
+{"q": "To maintain someone's guilt is to", "o": ["declare that that person is innocent.", "declare that that person is guilty.", "wonder whether that person is guilty.", "keep that person's guilt a secret."], "a": 1},
+{"q": "If someone maintains a certain weight, he or she", "o": ["loses several pounds.", "neither loses nor gains weight.", "gains several pounds.", "prefers a lighter or heavier weight."], "a": 1},
+{"q": "To maintain a building is to", "o": ["build it.", "live in it.", "keep it in good repair.", "find out if it is for sale."], "a": 2},
+{"q": "Which describes a correspondence?", "o": ["paintings by a certain artist", "letters that two people have written to each other", "books by a certain author", "songs that a certain musician usually performs"], "a": 1},
+{"q": "Which is an example of competence?", "o": ["a rainy day", "a delicious meal", "a runner's ability to win races", "viewers enjoyment of a funny movie"], "a": 2},
+{"q": "Which is an acquisition?", "o": ["a book that someone has just bought", "a sunny day following a week of rain", "a race with many competitors", "a trial with a judge and jury"], "a": 0},
+{"q": "To correspond with someone is to", "o": ["argue with that person.", "play games with that person.", "borrow that person's possessions.", "exchange letters with that person."], "a": 3},
+{"q": "To inherit brown eyes is to", "o": ["think brown eyes are beautiful.", "wish you had brown eyes.", "have brown eyes because your parents have them.", "have brown eyes because your children have them."], "a": 2},
+{"q": "Countries in southern latitudes are", "o": ["located a few miles from the South Pole.", "in North America.", "north of the equator.", "south of the equator."], "a": 3},
+{"q": "Find a SYNONYM for each bold word. acquire", "o": ["prepare", "donate", "obtain", "accuse"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. competent", "o": ["cheerful", "willing", "polite", "skilled"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. comprised", "o": ["explained", "formed", "won", "divided"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. dilapidated", "o": ["disorganized", "lazy", "pale", "shabby"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. incident", "o": ["home", "message", "event", "interior"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. reprimand", "o": ["instruction", "scolding", "exclamation", "suggestion"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. supervisor", "o": ["inspector", "parent", "director", "assistant"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. renovated", "o": ["remodeled", "planned", "explored", "inspected"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. loath", "o": ["sick", "reluctant", "mischievous", "fearful"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. supervised", "o": ["managed", "pointed", "inquired", "explained"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. antagonize", "o": ["control", "communicate", "befriend'", "supervise"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. illustrious", "o": ["unwitting", "unattractive", "unknown", "disorganized"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. latitude", "o": ["deviousness", "strictness", "malice", "melancholy"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. reprimanded", "o": ["ignored", "trained", "directed", "praised"], "a": 3}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 7 - Lesson 9 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 7 &mdash; Lesson 9 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L9 &nbsp;·&nbsp; Questions: 33 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L9";
+const LESSON_NUM = 9;
+const QUESTIONS = [
+{"q": "Who are the principals in a conflict?", "o": ["all of the people involved", "the main people involved", "friends of the main people involved", "people who are trying to teach important values"], "a": 1},
+{"q": "An era is a certain", "o": ["day of the week.", "period in history.", "month of the year.", "time of day."], "a": 1},
+{"q": "A musical flourish is a", "o": ["rhythmic drumbeat.", "quiet, sorrowful tune.", "showy burst of music.", "hit song on the radio."], "a": 2},
+{"q": "To garrison soldiers is to", "o": ["welcome them into the armed forces.", "punish them for breaking rules.", "provide them with supplies.", "provide them with a place to live."], "a": 3},
+{"q": "To sacrifice is to", "o": ["miss someone who has moved away or died.", "give someone a gift on a special occasion.", "buy something that is very expensive.", "give up one thing in order to get another."], "a": 3},
+{"q": "To flourish your hat is to", "o": ["decorate it.", "wave it.", "wear it.", "take it off."], "a": 1},
+{"q": "To sacrifice an animal is to", "o": ["kill it as a religious offering.", "slaughter it for food.", "train it.", "sell it at an auction."], "a": 0},
+{"q": "The actor bowed with a flourish. He", "o": ["moved jerkily.", "made a sweeping motion.", "moved clumsily.", "did a little dance step."], "a": 1},
+{"q": "The company president was inundated with e-mail messages. This means that she received", "o": ["several e-mail messages filled with good wishes.", "a huge number of e-mail messages.", "one or two e-mail messages.", "a few e-mail messages from angry customers."], "a": 1},
+{"q": "Which is an example of a sacrifice?", "o": ["Alicia's parents couldn't afford to send her to college.", "Akiko's mother gave up buying a car so that she could send her to college.", "Geeta's family could not persuade her to go to college.", "Luisa's parents had plenty of money. They could easily afford to send her to college."], "a": 1},
+{"q": "Suppose a bank loans Mr. Pine some money to buy a car. What is the loan principal?", "o": ["the total payment that Mr. Pine makes each month", "the interest that Mr. Pine pays each month", "the amount that Mr. Pine originally borrowed", "the total amount that Mr. Pine has repaid so far"], "a": 2},
+{"q": "Which describes a hoard?", "o": ["a large group of people", "some nuts that a squirrel has hidden", "a cave where a bear hibernates", "a prairie dog town"], "a": 1},
+{"q": "To write with a flourish is to", "o": ["scribble.", "print neatly.", "add a fancy line or curve.", "write in very large letters."], "a": 2},
+{"q": "A garrison is a group of soldiers who", "o": ["have been injured in battle.", "are stationed in a place to protect it.", "have been taken prisoner by the enemy.", "serve as doctors and nurses."], "a": 1},
+{"q": "Find a SYNONYM for each bold word. garrison", "o": ["battleship", "sergeant", "fort", "commander"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. dumbfound", "o": ["greet", "astound", "capture", "respect"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. flourish", "o": ["exist", "glow", "expand", "thrive"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. grievous", "o": ["complicated", "baffling", "painful", "extraordinary"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. nomadic", "o": ["wandering", "solitary", "welcoming", "rapid"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. principal", "o": ["related", "secondary", "primary", "explanatory"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. receded", "o": ["exploded", "blared", "sounded", "faded"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. sacrifice", "o": ["respect", "bow", "offering", "request"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. dumbfounded", "o": ["amazed", "unimpressed", "exhausted", "worried"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. ensued", "o": ["exceeded", "preceded", "escaped", "captured"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. invincible", "o": ["speechless", "weightless", "colorless", "powerless"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. placate", "o": ["join", "force", "annoy", "interest"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. receded", "o": ["parted", "succeeded", "restrained", "advanced"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. ruthless", "o": ["merciful", "attractive", "delicious", "warm"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. hoarded", "o": ["welcomed", "cured", "spent", "calmed"], "a": 2},
+{"q": "Complete the analogy: president : company :: principal : ___", "o": ["leader", "important", "school", "student"], "a": 2},
+{"q": "Complete the analogy: fill : empty :: inundate : ___", "o": ["flood", "water", "drain", "valley"], "a": 2},
+{"q": "Complete the analogy: nomad : tent :: farmer : ___", "o": ["farmhouse", "resident", "crops", "animals"], "a": 0},
+{"q": "Complete the analogy: battleship : sailors :: garrison : ___", "o": ["battles", "soldiers", "weapons", "war"], "a": 1}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

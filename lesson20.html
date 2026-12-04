@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 7 - Lesson 20 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 7 &mdash; Lesson 20 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L20 &nbsp;·&nbsp; Questions: 29 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L20";
+const LESSON_NUM = 20;
+const QUESTIONS = [
+{"q": "Too much sugar may be a detriment to good health. This means that sugar", "o": ["may improve people's health.", "may harm people's health.", "does not affect people's health.", "is good for most people, but bad for a few."], "a": 1},
+{"q": "A derelict is", "o": ["a police officer.", "a reckless person.", "an alleged criminal.", "a poor, homeless person."], "a": 3},
+{"q": "To emit an odor is to", "o": ["give off an odor.", "smell an odor.", "figure out where an odor is coming from.", "feel sick as a result of smelling a foul odor."], "a": 0},
+{"q": "A species is a group of plants or animals that", "o": ["are similar in some ways.", "are poisonous.", "lived millions of years ago.", "are dying out."], "a": 0},
+{"q": "To the detriment of his schoolwork, DeShawn got little sleep at night. This means that his sleeping habits", "o": ["improved his schoolwork.", "did not affect his schoolwork.", "harmed his schoolwork.", "resulted from too much schoolwork."], "a": 2},
+{"q": "Foster parents care for", "o": ["their own children only.", "their neighbors' children after school.", "children who are neither their relatives nor their adopted children.", "other people's pets when the owners go on vacation."], "a": 2},
+{"q": "Automobile emissions are", "o": ["fuels that power cars.", "gases that cars give off.", "motors that power cars.", "factories that manufacture cars."], "a": 1},
+{"q": "Find a SYNONYM for each bold word. apathetic", "o": ["unsatisfied", "uninterested", "uncooperative", "enviable"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. badgered", "o": ["strengthened", "burrowed", "growled", "pestered"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. compelled", "o": ["propelled", "schemed", "forced", "excelled"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. deluded", "o": ["confused", "mocked", "oozed", "tricked"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. deplored", "o": ["explained", "regretted", "wondered", "explored"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. derelict", "o": ["colorful", "cheap", "ugly", "dilapidated"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. diversity", "o": ["crossroad", "variety", "velocity", "intelligence"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. emitted", "o": ["muddled", "admitted", "uttered", "chopped"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. deplorable", "o": ["tidy", "wretched", "unusual", "inconvenient"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. toxic", "o": ["grumpy", "malicious", "poisonous", "heavy"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. omen", "o": ["sign", "greeting", "reward", "deed"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. foster", "o": ["encourage", "request", "warn", "command"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. inanimate", "o": ["cheerful", "generous", "speedy", "living"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. incentive", "o": ["punishment", "poverty", "ignorance", "discomfort"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. apathy", "o": ["forgiveness", "concern", "generosity", "health"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. deplored", "o": ["supported", "healed", "revealed", "desired"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. derelict", "o": ["cheerful", "scrupulous", "intelligent", "talented"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. detrimental", "o": ["tasty", "plentiful", "beneficial", "cautious"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. ominous", "o": ["reassuring", "patient", "silent", "narrow"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. diversity", "o": ["tolerance", "sorrow", "smoothness", "sameness"], "a": 3},
+{"q": "Complete the analogy: fact : fiction :: ___ : delusion", "o": ["reality", "fantasy", "disbelief", "unreal"], "a": 0},
+{"q": "Complete the analogy: wolf : den :: badger : ___", "o": ["furry", "burrow", "mammal", "rabbit"], "a": 1}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

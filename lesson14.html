@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 7 - Lesson 14 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 7 &mdash; Lesson 14 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L14 &nbsp;·&nbsp; Questions: 24 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L14";
+const LESSON_NUM = 14;
+const QUESTIONS = [
+{"q": "A plausible excuse", "o": ["seems true.", "is certainly true.", "is probably untrue.", "is certainly untrue."], "a": 0},
+{"q": "An alleged criminal is someone who", "o": ["has definitely committed a crime.", "has been accused of a crime.", "accuses someone else of a crime.", "is in charge of a criminal court."], "a": 1},
+{"q": "Pablo had an incredulous look on his face. This showed that he was feeling", "o": ["very angry.", "disbelieving.", "mildly confused.", "joyful."], "a": 1},
+{"q": "The United States Congress and the British Parliament are counterparts. This means that Congress and Parliament have", "o": ["different roles.", "the same leader.", "similar roles.", "a different number of members."], "a": 2},
+{"q": "Which is an example of pandering?", "o": ["Annie congratulating her brother at his high school graduation", "a game company designing and selling violent video games to young teens", "Vladimir's parents giving him an allowance in exchange for doing chores", "a teacher giving good grades to the students who have earned them"], "a": 1},
+{"q": "Which of these is most likely to be found in a menagerie?", "o": ["monkeys", "violins", "CDs", "magazines"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. dismal", "o": ["complicated", "irritating", "eerie", "depressing"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. enthralled", "o": ["uninterested", "puzzled", "captivated", "amused"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. incredulous", "o": ["skeptical", "fabulous", "fascinating", "furious"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. legendary", "o": ["courageous", "generous", "famous", "reliable"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. lurk", "o": ["croak", "prowl", "creak", "crawl"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. naive", "o": ["gentle", "innocent", "pale", "soft"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. preposterous", "o": ["unexpected", "prominent", "courageous", "ridiculous"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. incredulity", "o": ["creativity", "fantasy", "terror", "disbelief"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. allegation", "o": ["question", "statement", "fact", "crime"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. conclusive", "o": ["unconvincing", "uncomfortable", "underground", "courageous"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. dismal", "o": ["sunny", "dry", "windy", "smooth"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. enthralling", "o": ["cautious", "arduous", "tedious", "comforting"], "a": 2},
+{"q": "Find an ANTONYM for each bold word. exotic", "o": ["ordinary", "healthful", "reliable", "pleasant"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. naive", "o": ["dangerous", "reckless", "obedient", "experienced"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. scrupulous", "o": ["dishonest", "timid", "comforting", "rural"], "a": 0},
+{"q": "Complete the analogy: promise : pledge :: allege : ___", "o": ["wonder", "prove", "claim", "excuse"], "a": 2},
+{"q": "Complete the analogy: fictional : Harry Potter :: legendary : ___", "o": ["Charlotte's Web", "Paul Bunyan", "Peter Rabbit", "the president of the United States"], "a": 1},
+{"q": "Complete the analogy: sloppy : careless :: scrupulous : ___", "o": ["creepy", "careful", "unreliable", "uncertain"], "a": 1}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

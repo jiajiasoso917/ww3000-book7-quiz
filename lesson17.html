@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 7 - Lesson 17 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 7 &mdash; Lesson 17 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L17 &nbsp;·&nbsp; Questions: 30 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L17";
+const LESSON_NUM = 17;
+const QUESTIONS = [
+{"q": "To appoint a meeting time is to", "o": ["set a time for a meeting.", "cancel a meeting.", "look at a clock.", "start a meeting on time."], "a": 0},
+{"q": "When two people consult with each other, they", "o": ["gossip about friends and acquaintances.", "talk things over in order to reach a decision.", "argue with each other over the price of an item.", "debate an unimportant topic."], "a": 1},
+{"q": "Ms. Boynton resolved to get more exercise. This means that she", "o": ["promised herself that she would get more exercise.", "scolded herself for not exercising often enough.", "refused to exercise.", "began to exercise more often."], "a": 0},
+{"q": "A thumbs-up sign signifies approval. In this sentence, signifies means", "o": ["shows.", "questions.", "refuses.", "requests."], "a": 0},
+{"q": "A significant event is", "o": ["an everyday event.", "an important event.", "an amusing event.", "a tragic event."], "a": 1},
+{"q": "A matter of sovereign importance is", "o": ["unimportant.", "fairly unimportant.", "somewhat important.", "more important than all other matters."], "a": 3},
+{"q": "A dental appointment is", "o": ["a dentist.", "an arrangement to see a dentist.", "a dental school.", "a dentist's office."], "a": 1},
+{"q": "The Senate rejected the president's appointment. This means that the Senate rejected", "o": ["a law that the president wanted passed.", "a treaty that the president wanted the United States to sign.", "a person that the president chose to take a certain job.", "a plan that the president wanted the Senate to follow."], "a": 2},
+{"q": "When you consult someone, you are looking for", "o": ["advice.", "money.", "gifts.", "meals."], "a": 0},
+{"q": "A sovereign nation is", "o": ["rich.", "independent.", "filled with natural resources.", "heavily populated."], "a": 1},
+{"q": "Find a SYNONYM for each bold word. assented", "o": ["discussed", "climbed", "agreed", "rose"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. consultant", "o": ["advisor", "president", "parent", "teacher"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. flabbergasted", "o": ["destroyed", "amazed", "furious", "exhausted"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. procured", "o": ["healed", "groomed", "obtained", "forgot"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. resolve", "o": ["revolution", "explanation", "question", "intention"], "a": 3},
+{"q": "Find a SYNONYM for each bold word. significance", "o": ["greeting", "meaning", "feeling", "impatience"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. sovereign", "o": ["monarch", "representative", "lawmaker", "officer"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. signify", "o": ["wave", "greet", "show", "rule"], "a": 2},
+{"q": "Find a SYNONYM for each bold word. resolved", "o": ["solved", "revolved", "carved", "scrubbed"], "a": 0},
+{"q": "Find a SYNONYM for each bold word. sovereignty", "o": ["wealth", "self-government", "peace", "victory"], "a": 1},
+{"q": "Find a SYNONYM for each bold word. haggle", "o": ["misbehave", "bargain", "gossip", "mock"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. assent", "o": ["descent", "dive", "interest", "refusal"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. dissuaded", "o": ["persuaded", "comforted", "organized", "questioned"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. perturbed", "o": ["revealed", "soothed", "answered", "fascinated"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. receptive", "o": ["disobedient", "lazy", "disorganized", "hostile"], "a": 3},
+{"q": "Find an ANTONYM for each bold word. trifling", "o": ["honest", "important", "generous", "relaxed"], "a": 1},
+{"q": "Find an ANTONYM for each bold word. repudiated", "o": ["accepted", "divided", "ignored", "discovered"], "a": 0},
+{"q": "Find an ANTONYM for each bold word. concur", "o": ["irritate", "weaken", "disagree", "lose"], "a": 2},
+{"q": "Complete the analogy: president : elected :: ___ : appointed", "o": ["A Supreme Court justice", "chosen", "mayor", "nation"], "a": 0},
+{"q": "Complete the analogy: party : celebration :: consultation : ___", "o": ["doctor", "attorney", "meeting", "advice"], "a": 2}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

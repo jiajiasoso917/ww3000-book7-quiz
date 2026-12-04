@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 7 - Final Test 2 (Lessons 1&ndash;20)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 7 &mdash; Final Test 2 (Lessons 1&ndash;20)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: F2 &nbsp;·&nbsp; Questions: 12 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage">
+    <h2>Jackie Robinson, Part 2</h2>
+    <p>Eventually things grew easier for Jackie Robinson. Manager Branch Rickey continued his <b>staunch</b> support. In 1947, Jackie married Rachel Isum, a nursing student he had met at UCLA. Rachel and their children helped Jackie <b>endure</b> the pressures of breaking baseball&rsquo;s color barrier. In time, Jackie&rsquo;s <b>zest</b> for the game and amazing skill won over his critics.</p>
+    <p>In 1947, the Dodgers won the National League pennant, and Jackie led the league in stolen bases. That same season, Jackie was named National League Rookie of the Year. He made twelve home runs, twenty-nine steals, and had a .297 batting average. In 1949, Jackie won the batting title with a .342 average, and the National League named him their most valuable player.</p>
+    <p>Over ten seasons with the Dodgers, Jackie <b>enthralled</b> baseball fans all over the country. <b>Throngs</b> turned out to see him, and Jackie rarely disappointed them. Robinson was known to be an intimidating opponent because of his skill in stealing bases. During his career he stole home an amazing nineteen times and the Dodgers won six pennants and one World Series. Most importantly, thanks to Jackie, baseball became fully integrated. Countless African American players considered Robinson their role model and <b>mentor</b>.</p>
+    <p>After retiring from baseball in 1957, Jackie looked for new <b>vocations</b>. He became vice president of a New York coffee and restaurant chain and cofounded a bank in Harlem. He later started a construction company. His goal in his business work was to improve the lives of African Americans, especially those who lived in cities. Jackie also ventured outside of business to star in a movie biography of his life. A friend of Dr. Martin Luther King Jr., Robinson became a leading voice in the Civil Rights movement. In 1964, New York&rsquo;s governor made a special <b>appointment</b>. He made Jackie Robinson his special assistant of community affairs. In 1968, Robinson worked for Vice President Hubert Humphrey&rsquo;s presidential campaign. Robinson worked hard to encourage racial and ethnic diversity in American life and lent a helping hand to a number of church and community organizations. As a result of his <b>legendary</b> heroism on the baseball diamond, he was inducted into the Baseball Hall of Fame in 1962, the first African American to receive that honor. In 1997, the fiftieth anniversary of Jackie&rsquo;s entrance into the major leagues was celebrated by forever retiring his number 42 in a ceremony at Shea Stadium.</p>
+    <p>Jackie Robinson never <b>compromised</b> his principles. He worked tirelessly for the values he believed in, such as human dignity and brotherhood. Sadly, Robinson&rsquo;s life was cut short by diabetes. He died of the disease on October 24, 1972, at the age of fifty-three. In 1973, Rachel Robinson founded the Jackie Robinson Foundation in her husband&rsquo;s memory. Today this group <b>fosters</b> educational opportunities for minority youth, providing scholarships for college. Jackie Robinson&rsquo;s memory still <b>kindles</b> hope in the hearts of young people everywhere.</p>
+  </div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "F2";
+const LESSON_NUM = 112;
+const NO_SHUFFLE = true;
+const NO_SAVE = true;
+const RESULT_LABEL = "Final Test 2";
+const QUESTIONS = [
+{"q": "Read this sentence from the passage. <i>Manager Branch Rickey continued his <b>staunch</b> support.</i> What does <b>staunch</b> mean in this passage?", "o": ["strong, faithful support.", "support from a family member.", "support from the government.", "financial support."], "a": 0},
+{"q": "Read this sentence from the passage. <i>Rachel and their children helped Jackie <b>endure</b> the pressures of breaking baseball's color barrier.</i> What does <b>endure</b> mean in this passage?", "o": ["cause them.", "bear them.", "make them easier to bear.", "complain about them."], "a": 1},
+{"q": "Read this sentence from the passage. <i>In time, Jackie's <b>zest</b> for the game and amazing skill won over his critics.</i> What does <b>zest</b> mean in this passage?", "o": ["was a talented ballplayer.", "was a famous ballplayer.", "worked hard to stay in shape.", "enjoyed the game very much."], "a": 3},
+{"q": "Read this sentence from the passage. <i>Over ten seasons with the Dodgers, Jackie <b>enthralled</b> baseball fans all over the country.</i> What does <b>enthralled</b> mean in this passage?", "o": ["answered their letters.", "thrilled them.", "disappointed them.", "thanked them."], "a": 1},
+{"q": "Read this sentence from the passage. <i><b>Throngs</b> turned out to see him, and Jackie rarely disappointed them.</i> What does <b>Throngs</b> mean in this passage?", "o": ["fans.", "baseball scouts.", "large groups of people.", "young people who play baseball."], "a": 2},
+{"q": "Read this sentence from the passage. <i>Countless African American players considered Robinson their role model and <b>mentor</b>.</i> What does <b>mentor</b> mean in this passage?", "o": ["an adviser.", "a parent.", "a baseball coach.", "a teammate."], "a": 0},
+{"q": "Read this sentence from the passage. <i>After retiring from baseball in 1957, Jackie looked for new <b>vocations</b>.</i> What does <b>vocations</b> mean in this passage?", "o": ["a sport.", "a recreational pastime.", "an occupation or job.", "a dream or goal."], "a": 2},
+{"q": "Read this sentence from the passage. <i>In 1964, New York's governor made a special <b>appointment</b>.</i> What does <b>appointment</b> mean in this passage?", "o": ["the act of choosing someone for a position.", "the act of setting a time for a meeting.", "an arrangement or agreement to meet.", "frustration or sadness."], "a": 0},
+{"q": "Read this sentence from the passage. <i>As a result of his <b>legendary</b> heroism on the baseball diamond, he was inducted into the Baseball Hall of Fame in 1962, the first African American to receive that honor.</i> What does <b>legendary</b> mean in this passage?", "o": ["famous.", "wealthy.", "exaggerated.", "unreal."], "a": 0},
+{"q": "Read this sentence from the passage. <i>Jackie Robinson never <b>compromised</b> his principles.</i> What does <b>compromised</b> mean in this passage?", "o": ["never made deals with school officials.", "always stuck to his own high standards.", "never criticized others when they behaved badly.", "never cared what other people thought about him."], "a": 1},
+{"q": "Read this sentence from the passage. <i>Today this group <b>fosters</b> educational opportunities for minority youth, providing scholarships for college.</i> What does <b>fosters</b> mean in this passage?", "o": ["provide shelter for children.", "study hard to get into college.", "help educational opportunities grow.", "open a new training camp for young baseball players."], "a": 2},
+{"q": "Read this sentence from the passage. <i>Jackie Robinson's memory still <b>kindles</b> hope in the hearts of young people everywhere.</i> What does <b>kindles</b> mean in this passage?", "o": ["hope that person will be all right.", "get that person ready for a disappointment.", "treat that person kindly.", "help that person feel hopeful."], "a": 3}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 7 - Midterm Test 2 (Lessons 1&ndash;10)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 7 &mdash; Midterm Test 2 (Lessons 1&ndash;10)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: M2 &nbsp;·&nbsp; Questions: 12 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage">
+    <h2>Busting the Trusts</h2>
+    <p>During the period between 1870 and 1910, many politicians refused to <b>monitor</b> the greedy practices of big business. They preferred to be as lax as possible in regulating the free market, and averted their attention from this unfairness. Other lawmakers, however, were <b>aghast</b> because they saw <b>predatory</b> business practices as unfair to the average American. They vowed to make laws that would limit the power of big business, monopolies, and trusts.</p>
+    <p>One early remedy was the Interstate Commerce Commission (ICC), which was created in 1887 to regulate the railroads. Until then, railroads could charge unfair rates with <b>impunity</b>. Many smaller companies depended on railroads to carry freight. Since the railroads could raise rates whenever they pleased, they had all the power. The ICC forced railroads to charge &ldquo;reasonable and just&rdquo; rates. The Commission managed to restore order to the competitive railroad industry. For the most part, the railroads did not complain about this regulation.</p>
+    <p>A more important step was the Sherman Antitrust Act of 1890. This act declared all trusts&mdash;secret agreements between companies to reduce competition&mdash;illegal. Unfortunately, it wasn&rsquo;t strict enough and the punishments given to trusts were not very severe. As a result, the act did little to <b>impede</b> the trusts. When Theodore Roosevelt was president in the early 1900s, the antitrust movement <b>intensified</b>. Roosevelt worked to make politics more open and honest, and wanted more government regulation. One step that Roosevelt&rsquo;s government took was to create the Food and Drug Administration. Part of this agency&rsquo;s job was to clean up the meatpacking industry. Before regulation, many meatpackers were <b>indifferent</b> to cleanliness standards, and rotten meat, doctored with dye and preservatives, often reached the public, spreading disease. The FDA enforced <b>stringent</b> standards. This caused meatpackers to vastly improve their methods.</p>
+    <p>In 1911, the government took another important &ldquo;trust-busting&rdquo; step when it split Standard Oil into thirty-two separate companies. At first, however, this action failed to <b>disrupt</b> Standard Oil&rsquo;s control of the industry. Separate or not, the thirty-two companies continued to work as if they were still one. The trust-busting movement was not having as much success as people had hoped.</p>
+    <p>Thankfully, in 1914, President Wilson signed the Clayton Antitrust Act. This law finally put a stop to trusts that had seemed <b>invincible</b>. The act protected workers by helping trade unions. It was also far stricter than the Sherman Antitrust Act. Wilson also created the Federal Trade Commission in 1914. This group <b>acknowledged</b> the rights of American customers for the first time. Though the monopolies and trusts had <b>flourished</b> for many decades, their day had finally passed. They had become a casualty of Americans&rsquo; increasing desire for fairness to all.</p>
+  </div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "M2";
+const LESSON_NUM = 102;
+const NO_SHUFFLE = true;
+const NO_SAVE = true;
+const RESULT_LABEL = "Midterm Test 2";
+const QUESTIONS = [{"q": "Read this sentence from the passage. <i>During the period between 1870 and 1910, many politicians refused to <b>monitor</b> the greedy practices of big business.</i> In this passage, <b>monitor</b> means", "o": ["watch closely.", "purchase.", "punish.", "honor."], "a": 0}, {"q": "Read this sentence from the passage. <i>Other lawmakers, however, were <b>aghast</b> because they saw predatory business practices as unfair to the average American.</i> This means that they", "o": ["felt very sad about the practices.", "were ready to declare war.", "were shocked by the practices.", "approved of the practices."], "a": 2}, {"q": "Read this sentence from the passage. <i>Other lawmakers, however, were aghast because they saw <b>predatory</b> business practices as unfair to the average American.</i> <b>Predatory</b> business practices", "o": ["are sloppy but well-meaning.", "are unfair and harmful to others.", "are fair but strict.", "cause businesses to fail."], "a": 1}, {"q": "Read this sentence from the passage. <i>Until then, railroads could charge unfair rates with <b>impunity</b>.</i> This means that they", "o": ["did not charge unfair rates.", "could get away with charging unfair rates.", "did not realize that they were charging unfair rates.", "apologized for charging unfair rates."], "a": 1}, {"q": "Read this sentence from the passage. <i>As a result, the act did little to <b>impede</b> the trusts.</i> This means that the act", "o": ["did not persuade the trusts to vote for Mr. Sherman.", "did not help the trusts very much.", "did not really stop the trusts from continuing as usual.", "was never passed."], "a": 2}, {"q": "Read this sentence from the passage. <i>When Theodore Roosevelt was president in the early 1900s, the antitrust movement <b>intensified</b>.</i> When the antitrust movement <b>intensified</b>, it", "o": ["grew stronger.", "came to an end.", "spread all over the world.", "persuaded the very wealthy to share their fortune with others."], "a": 0}, {"q": "Read this sentence from the passage. <i>Before regulation, many meatpackers were <b>indifferent</b> to cleanliness standards, and rotten meat, doctored with dye and preservatives, often reached the public, spreading disease.</i> To be <b>indifferent</b> to cleanliness standards is to be", "o": ["extremely worried about cleanliness.", "one of the people who created the standards.", "somewhat concerned about cleanliness.", "unconcerned about such standards."], "a": 3}, {"q": "Read this sentence from the passage. <i>The FDA enforced <b>stringent</b> standards.</i> <b>Stringent</b> standards are very", "o": ["strict.", "detailed.", "vague.", "popular."], "a": 0}, {"q": "Read this sentence from the passage. <i>At first, however, this action failed to <b>disrupt</b> Standard Oil's control of the industry.</i> This means that the government could not", "o": ["control the oil industry.", "divide Standard Oil into many different companies.", "convince Standard Oil's leaders to quit.", "weaken Standard Oil's control over the industry."], "a": 3}, {"q": "Read this sentence from the passage. <i>This law finally put a stop to trusts that had seemed <b>invincible</b>.</i> Someone or something that is <b>invincible</b> cannot be", "o": ["convinced.", "defeated.", "believed.", "tolerated."], "a": 1}, {"q": "Read this sentence from the passage. <i>This group <b>acknowledged</b> the rights of American customers for the first time.</i> To <b>acknowledge</b> American customers' rights is to", "o": ["fight for them.", "create them.", "admit that they exist.", "limit them."], "a": 2}, {"q": "Read this sentence from the passage. <i>Though the monopolies and trusts had <b>flourished</b> for many decades, their day had finally passed.</i> Trusts and monopolies <b>flourished</b> for a long time. This means that they", "o": ["thrived.", "employed people.", "stole each other's money.", "gave big parties."], "a": 0}]
+</script>
+<script src="common.js"></script>
+</body>
+</html>
